@@ -64,6 +64,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.datetime)
+    implementation(libs.google.fonts)
 
     implementation(libs.bundles.coil)
     implementation(libs.bundles.koin)

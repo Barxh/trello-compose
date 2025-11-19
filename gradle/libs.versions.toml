@@ -16,6 +16,7 @@ coreSplashscreen = "1.2.0"
 datastorePreferences = "1.1.7"
 datetime = "0.6.1"
 retrofit = "3.0.0"
+google-fonts = "1.9.4"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -39,6 +40,7 @@ navigation-compose = { module = "androidx.navigation:navigation-compose", versio
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime"}
+google-fonts = { module = "androidx.compose.ui:ui-text-google-fonts", version.ref = "google-fonts"}
 
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
 koin-compose-navigation = { module = "io.insert-koin:koin-androidx-compose-navigation", version.ref = "koin" }
