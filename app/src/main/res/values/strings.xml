@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">trello-compose</string>
+    <string name="intro_screen_title">Trello</string>
+    <string name="task_image_description">Managing tasks image</string>
+    <string name="intro_screen_text">Collaborate and Plan Together Across Multiple Devices on Trello Minimalist Interface.</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="sign_in">Sign In</string>
 </resources>
