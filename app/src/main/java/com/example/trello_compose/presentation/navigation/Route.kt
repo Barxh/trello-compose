@@ -1,0 +1,9 @@
+package com.example.trello_compose.presentation.navigation
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed interface Route {
+    @Serializable
+    data object IntroScreen: Route
+}
