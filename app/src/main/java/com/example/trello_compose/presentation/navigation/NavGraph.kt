@@ -20,6 +20,7 @@ fun NavGraph(
         startDestination = Route.IntroScreen,
         modifier = Modifier.padding(paddingValues = innerPadding)
     ) {
+
         composable<Route.IntroScreen> {
             IntroScreen(
                 onSignUpClicked = {},
