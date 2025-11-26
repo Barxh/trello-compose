@@ -1,0 +1,143 @@
+package com.example.trello_compose.presentation.common_components
+
+import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
+import com.example.trello_compose.R
+
+@Composable
+fun SimpleOutlineTextField(
+    text: String,
+    onTextChange: (text: String) -> Unit,
+    isPhone: Boolean,
+    modifier: Modifier = Modifier,
+    label: String = "",
+    hint: String = "",
+    isPasswordField: Boolean = false,
+    supportingText: String = "",
+    keyboardType: KeyboardType = KeyboardType.Unspecified,
+    onUnFocus: () -> Unit = {}
+) {
+    var isPasswordVisible by remember {
+        mutableStateOf(false)
+    }
+    var isFocused by remember {
+        mutableStateOf(false)
+    }
+
+    OutlinedTextField(
+        modifier = modifier.onFocusChanged{ focusState ->
+            if (isFocused && !focusState.isFocused){
+                onUnFocus()
+            }
+            isFocused = focusState.isFocused
+        },
+        value = text,
+        onValueChange = { onTextChange(it) },
+        textStyle = MaterialTheme.typography.bodyLarge,
+        label = {
+            if (label.isNotEmpty()) Text(
+                text = label,
+                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
+            )
+        },
+        placeholder = {
+            if (hint.isNotEmpty()) Text(
+                text = hint,
+                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
+            )
+        },
+        trailingIcon = {
+            if (isPasswordField) {
+                IconButton(
+                    onClick = { isPasswordVisible = !isPasswordVisible }) {
+                    if (isPasswordVisible) Icon(
+                        imageVector = Icons.Default.Visibility,
+                        contentDescription = stringResource(R.string.visibitily_on_button)
+                    )
+                    else Icon(
+                        imageVector = Icons.Default.VisibilityOff,
+                        contentDescription = stringResource(R.string.visibitily_off_button)
+                    )
+                }
+            }
+        },
+        supportingText = {
+            if (supportingText.isNotEmpty())
+                Text(
+                    text = supportingText,
+                    style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
+                )
+        },
+        isError = supportingText.isNotEmpty(),
+        visualTransformation = if (isPasswordField && !isPasswordVisible) PasswordVisualTransformation(
+            '*'
+        )
+        else VisualTransformation.None,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType, showKeyboardOnFocus = true),
+        shape = RoundedCornerShape(10.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            // TEXT
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+            errorTextColor = MaterialTheme.colorScheme.onSurface,
+
+            // LABEL
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            errorLabelColor = MaterialTheme.colorScheme.error,
+
+            // PLACEHOLDER
+            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+
+            // ICON
+
+            focusedTrailingIconColor = MaterialTheme.colorScheme.primary,
+            unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            errorTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+
+            // OUTLINE / BORDER
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = Color.Transparent,
+            errorBorderColor = MaterialTheme.colorScheme.error,
+
+            // CURSOR
+            cursorColor = MaterialTheme.colorScheme.primary,
+
+            //CONTAINER
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            errorContainerColor = Color.Transparent,
+
+            // SELECTION COLORS
+            selectionColors = TextSelectionColors(
+                handleColor = MaterialTheme.colorScheme.primary,
+                backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
+            )
+        )
+    )
+}

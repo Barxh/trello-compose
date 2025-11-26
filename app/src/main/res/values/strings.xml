@@ -5,4 +5,15 @@
     <string name="intro_screen_text">Collaborate and Plan Together Across Multiple Devices on Trello Minimalist Interface.</string>
     <string name="sign_up">Sign Up</string>
     <string name="sign_in">Sign In</string>
+    <string name="login">Log In</string>
+    <string name="authentification_image_description">Authentification image</string>
+    <string name="visibitily_on_button">Set password visibility off button</string>
+    <string name="visibitily_off_button">Set password visibility on button</string>
+    <string name="login_header_text">Manage your boards and projects in one place.</string>
+    <string name="email_hint">example@gmail.com</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Password</string>
+    <string name="back_button">Back button</string>
+    <string name="login_no_account_text">No account yet? Sign up to continue.</string>
+    <string name="stay_logged_in">Stay logged in</string>
 </resources>

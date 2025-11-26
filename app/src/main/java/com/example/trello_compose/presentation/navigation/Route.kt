@@ -6,4 +6,6 @@ import kotlinx.serialization.Serializable
 sealed interface Route {
     @Serializable
     data object IntroScreen: Route
+    @Serializable
+    data object LoginScreen: Route
 }

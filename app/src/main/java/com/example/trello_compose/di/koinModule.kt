@@ -4,7 +4,9 @@ import com.example.trello_compose.data.remote.TrelloApi
 import com.example.trello_compose.data.repository.TrelloApiRepositoryImpl
 import com.example.trello_compose.data.util.Constants.BASE_URL
 import com.example.trello_compose.domain.repository.TrelloApiRepository
+import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 import retrofit2.Retrofit
@@ -22,4 +24,7 @@ val koinModule = module{
 
 
     singleOf(::TrelloApiRepositoryImpl).bind<TrelloApiRepository>()
+
+
+    viewModelOf(::LoginViewModel)
 }

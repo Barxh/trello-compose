@@ -4,10 +4,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
+import com.example.trello_compose.presentation.screens.login.LoginScreen
+import com.example.trello_compose.presentation.screens.login.LoginViewModel
+import org.koin.androidx.compose.koinViewModel
 
 
 @Composable
@@ -24,7 +28,25 @@ fun NavGraph(
         composable<Route.IntroScreen> {
             IntroScreen(
                 onSignUpClicked = {},
-                onSingInClicked = {}
+                onSingInClicked = { navController.navigate(Route.LoginScreen) }
+            )
+        }
+        composable <Route.LoginScreen>{
+            val viewModel = koinViewModel<LoginViewModel>()
+            val state  = viewModel.state.collectAsStateWithLifecycle()
+            LoginScreen(
+                state = state.value,
+                event = viewModel.event,
+                onAction = viewModel::onAction,
+                navigateToIntroScreen = {
+                    navController.navigate(Route.IntroScreen){
+                        popUpTo<Route.IntroScreen>(){
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToMainScreen = {},
+                navigateToRegisterScreen = {}
             )
         }
     }
