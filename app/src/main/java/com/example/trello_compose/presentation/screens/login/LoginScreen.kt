@@ -49,7 +49,7 @@ fun LoginScreen(
     event: Flow<LoginScreenEvents>,
     onAction: (LoginScreenActions) -> Unit,
     navigateToIntroScreen: () -> Unit,
-    navigateToMainScreen: () -> Unit,
+    navigateToMainScreen: (String) -> Unit,
     navigateToRegisterScreen: () -> Unit
 ) {
     val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
@@ -60,7 +60,7 @@ fun LoginScreen(
         event.collect { event ->
             when(event){
                 LoginScreenEvents.NavigateToIntroScreen -> navigateToIntroScreen()
-                LoginScreenEvents.NavigateToMainScreen -> navigateToMainScreen()
+                is LoginScreenEvents.NavigateToMainScreen -> navigateToMainScreen(event.token)
                 LoginScreenEvents.NavigateToRegisterScreen -> navigateToRegisterScreen()
                 is LoginScreenEvents.ShowToast -> {
                     Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()

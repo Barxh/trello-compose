@@ -1,5 +1,7 @@
 package com.example.trello_compose.presentation.screens.register
 
+import android.content.SharedPreferences
+import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quizapp.domain.util.onFailure
@@ -14,7 +16,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class RegisterViewModel(
-    private val trelloApi: TrelloApiRepository
+    private val trelloApi: TrelloApiRepository,
+    private val prefs: SharedPreferences
 ): ViewModel() {
 
     private val _state = MutableStateFlow(RegisterScreenState())
@@ -32,7 +35,7 @@ class RegisterViewModel(
                 _event.trySend(RegisterScreenEvent.NavigateToIntroScreen)
             }
             RegisterScreenAction.EmailFieldUnFocused -> {
-
+                validateEmail()
             }
             is RegisterScreenAction.EmailFieldValueChange -> {
                 _state.update {
@@ -76,8 +79,10 @@ class RegisterViewModel(
                         phone = phone,
                         email = email,
                         password = password
-                    ).onSuccess {
-                        _event.trySend(RegisterScreenEvent.ShowToast("Successfully registered"))
+                    ).onSuccess { result ->
+                        if (_state.value.stayLoggedIn)
+                            prefs.edit { putString("token", result.token) }
+                        _event.trySend(RegisterScreenEvent.NavigateToMainScreen(result.token))
                     }.onFailure { error ->
                         _event.trySend(RegisterScreenEvent.ShowToast(error.getErrorMessage()))
                     }

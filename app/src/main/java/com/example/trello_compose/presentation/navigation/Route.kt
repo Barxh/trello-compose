@@ -10,4 +10,6 @@ sealed interface Route {
     data object LoginScreen: Route
     @Serializable
     data object RegisterScreen: Route
+    @Serializable
+    data class MainScreen(val token: String): Route
 }

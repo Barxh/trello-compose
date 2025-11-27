@@ -51,7 +51,7 @@ fun RegisterScreen(
     event: Flow<RegisterScreenEvent>,
     onAction: (RegisterScreenAction) -> Unit,
     navigateToIntroScreen: () -> Unit,
-    navigateToMainScreen: () -> Unit,
+    navigateToMainScreen: (String) -> Unit,
     navigateToLoginScreen: () -> Unit
 ) {
 
@@ -63,7 +63,7 @@ fun RegisterScreen(
             when(event){
                 RegisterScreenEvent.NavigateToIntroScreen -> navigateToIntroScreen()
                 RegisterScreenEvent.NavigateToLoginScreen -> navigateToLoginScreen()
-                RegisterScreenEvent.NavigateToMainScreen -> navigateToMainScreen()
+                is RegisterScreenEvent.NavigateToMainScreen -> navigateToMainScreen(event.token)
                 is RegisterScreenEvent.ShowToast -> {
                     Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
                 }

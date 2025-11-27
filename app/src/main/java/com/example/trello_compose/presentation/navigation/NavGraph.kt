@@ -19,11 +19,13 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun NavGraph(
     navController: NavHostController,
-    innerPadding: PaddingValues
+    innerPadding: PaddingValues,
+    startDestination: Route
 ) {
+
     NavHost(
         navController = navController,
-        startDestination = Route.IntroScreen,
+        startDestination = startDestination,
         modifier = Modifier.padding(paddingValues = innerPadding)
     ) {
 
@@ -47,7 +49,9 @@ fun NavGraph(
                         }
                     }
                 },
-                navigateToMainScreen = {},
+                navigateToMainScreen = { token ->
+                    navController.navigate(Route.MainScreen(token = token))
+                },
                 navigateToRegisterScreen = {
                     navController.navigate(Route.RegisterScreen) {
                         popUpTo<Route.LoginScreen>{
@@ -71,8 +75,8 @@ fun NavGraph(
                         }
                     }
                 },
-                navigateToMainScreen = {
-
+                navigateToMainScreen = { token ->
+                    navController.navigate(Route.MainScreen(token = token))
                 },
                 navigateToLoginScreen = {
                     navController.navigate(Route.LoginScreen){
@@ -82,6 +86,9 @@ fun NavGraph(
                     }
                 }
             )
+        }
+        composable <Route.MainScreen>{
+
         }
     }
 
