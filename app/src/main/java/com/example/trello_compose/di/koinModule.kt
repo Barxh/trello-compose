@@ -5,6 +5,7 @@ import com.example.trello_compose.data.repository.TrelloApiRepositoryImpl
 import com.example.trello_compose.data.util.Constants.BASE_URL
 import com.example.trello_compose.domain.repository.TrelloApiRepository
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
+import com.example.trello_compose.presentation.screens.register.RegisterViewModel
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.bind
@@ -27,4 +28,5 @@ val koinModule = module{
 
 
     viewModelOf(::LoginViewModel)
+    viewModelOf(::RegisterViewModel)
 }

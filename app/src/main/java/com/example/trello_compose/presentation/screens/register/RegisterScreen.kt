@@ -1,9 +1,7 @@
 package com.example.trello_compose.presentation.screens.register
 
+import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.rememberScrollableState
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,15 +26,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.trello_compose.R
 import com.example.trello_compose.presentation.common_components.SimpleButton
@@ -44,17 +42,42 @@ import com.example.trello_compose.presentation.common_components.SimpleOutlineTe
 import com.example.trello_compose.presentation.common_components.SimpleRadioButton
 import com.example.trello_compose.presentation.util.AllDevicePreviews
 import com.example.trello_compose.presentation.util.DeviceConfiguration
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 
 @Composable
-fun RegisterScreen() {
+fun RegisterScreen(
+    state: RegisterScreenState,
+    event: Flow<RegisterScreenEvent>,
+    onAction: (RegisterScreenAction) -> Unit,
+    navigateToIntroScreen: () -> Unit,
+    navigateToMainScreen: () -> Unit,
+    navigateToLoginScreen: () -> Unit
+) {
 
     val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
     val deviceConfiguration = DeviceConfiguration.defineDeviceConfiguration(windowSizeClass)
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        event.collect { event ->
+            when(event){
+                RegisterScreenEvent.NavigateToIntroScreen -> navigateToIntroScreen()
+                RegisterScreenEvent.NavigateToLoginScreen -> navigateToLoginScreen()
+                RegisterScreenEvent.NavigateToMainScreen -> navigateToMainScreen()
+                is RegisterScreenEvent.ShowToast -> {
+                    Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
     if (deviceConfiguration.isLandscape) {
 
         Row(modifier = Modifier.fillMaxSize()) {
             RegisterHeaderSection(
-                onBackButtonClicked = {},
+                onBackButtonClicked = {
+                    onAction(RegisterScreenAction.BackButtonClick)
+                },
                 isPhone = deviceConfiguration.isPhone,
                 modifier = Modifier
                     .fillMaxHeight()
@@ -66,26 +89,46 @@ fun RegisterScreen() {
                 .weight(1f)
                 .padding(horizontal = 10.dp)) {
                 RegisterForm(
-                    nameText = "",
-                    onNameTextChange = {},
-                    onNameUnFocused = {},
-                    nameSupportText = "",
-                    phoneText = "",
-                    onPhoneTextChange = {},
-                    onPhoneUnFocused = {},
-                    phoneSupportText = "",
-                    emailText = "",
-                    onEmailTextChange = {},
-                    onEmailUnFocused = {},
-                    emailSupportText = "",
-                    passwordText = "",
-                    onPasswordTextChange = {},
-                    onPasswordUnFocus = {},
-                    passwordSupportText = "",
-                    onRegisterClick = {},
+                    nameText = state.name,
+                    onNameTextChange = {
+                        onAction(RegisterScreenAction.NameFieldValueChange(it))
+                    },
+                    onNameUnFocused = {
+                        onAction(RegisterScreenAction.NameFieldUnFocus)
+                    },
+                    nameSupportText = state.nameSupportText,
+                    phoneText =state.phone,
+                    onPhoneTextChange = {
+                        onAction(RegisterScreenAction.PhoneFieldValueChange(it))
+                    },
+                    onPhoneUnFocused = {
+                        onAction(RegisterScreenAction.PhoneFieldUnFocused)
+                    },
+                    phoneSupportText = state.phoneSupportText,
+                    emailText = state.email,
+                    onEmailTextChange = {
+                        onAction(RegisterScreenAction.EmailFieldValueChange(it))
+                    },
+                    onEmailUnFocused = {
+                        onAction(RegisterScreenAction.EmailFieldUnFocused)
+                    },
+                    emailSupportText = state.emailSupportText,
+                    passwordText = state.password,
+                    onPasswordTextChange = {
+                        onAction(RegisterScreenAction.PasswordFieldValueChange(it))
+                    },
+                    onPasswordUnFocus = {
+                        onAction(RegisterScreenAction.PasswordFieldUnFocused)
+                    },
+                    passwordSupportText = state.passwordSupportText,
+                    onRegisterClick = {
+                        onAction(RegisterScreenAction.RegisterButtonClick)
+                    },
                     isPhone = deviceConfiguration.isPhone,
-                    stayLoggedIn = true,
-                    onStayLoggedInChange = {},
+                    stayLoggedIn = state.stayLoggedIn,
+                    onStayLoggedInChange = {
+                        onAction(RegisterScreenAction.StayLoggedInChange)
+                    },
                     modifier = Modifier
                         .padding(10.dp)
                         .align(Alignment.Center)
@@ -94,7 +137,8 @@ fun RegisterScreen() {
             }
         }
 
-    } else {
+    }
+    else {
         val formPadding = if(deviceConfiguration.isPhone) PaddingValues(horizontal = 10.dp) else PaddingValues(horizontal = 50.dp)
         val formOffset = if(deviceConfiguration.isPhone) (-70).dp else (-140).dp
         Column(
@@ -103,7 +147,7 @@ fun RegisterScreen() {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             RegisterHeaderSection(
-                onBackButtonClicked = {},
+                onBackButtonClicked = { onAction(RegisterScreenAction.BackButtonClick)},
                 isPhone = deviceConfiguration.isPhone,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -113,26 +157,46 @@ fun RegisterScreen() {
 
             Box(modifier = Modifier.padding(formPadding)){
                 RegisterForm(
-                    nameText = "",
-                    onNameTextChange = {},
-                    onNameUnFocused = {},
-                    nameSupportText = "",
-                    phoneText = "",
-                    onPhoneTextChange = {},
-                    onPhoneUnFocused = {},
-                    phoneSupportText = "",
-                    emailText = "",
-                    onEmailTextChange = {},
-                    onEmailUnFocused = {},
-                    emailSupportText = "",
-                    passwordText = "",
-                    onPasswordTextChange = {},
-                    onPasswordUnFocus = {},
-                    passwordSupportText = "",
-                    onRegisterClick = {},
+                    nameText = state.name,
+                    onNameTextChange = {
+                        onAction(RegisterScreenAction.NameFieldValueChange(it))
+                    },
+                    onNameUnFocused = {
+                        onAction(RegisterScreenAction.NameFieldUnFocus)
+                    },
+                    nameSupportText = state.nameSupportText,
+                    phoneText =state.phone,
+                    onPhoneTextChange = {
+                        onAction(RegisterScreenAction.PhoneFieldValueChange(it))
+                    },
+                    onPhoneUnFocused = {
+                        onAction(RegisterScreenAction.PhoneFieldUnFocused)
+                    },
+                    phoneSupportText = state.phoneSupportText,
+                    emailText = state.email,
+                    onEmailTextChange = {
+                        onAction(RegisterScreenAction.EmailFieldValueChange(it))
+                    },
+                    onEmailUnFocused = {
+                        onAction(RegisterScreenAction.EmailFieldUnFocused)
+                    },
+                    emailSupportText = state.emailSupportText,
+                    passwordText = state.password,
+                    onPasswordTextChange = {
+                        onAction(RegisterScreenAction.PasswordFieldValueChange(it))
+                    },
+                    onPasswordUnFocus = {
+                        onAction(RegisterScreenAction.PasswordFieldUnFocused)
+                    },
+                    passwordSupportText = state.passwordSupportText,
+                    onRegisterClick = {
+                        onAction(RegisterScreenAction.RegisterButtonClick)
+                    },
                     isPhone = deviceConfiguration.isPhone,
-                    stayLoggedIn = true,
-                    onStayLoggedInChange = {},
+                    stayLoggedIn = state.stayLoggedIn,
+                    onStayLoggedInChange = {
+                        onAction(RegisterScreenAction.StayLoggedInChange)
+                    },
                     modifier = Modifier.padding(10.dp)
                         .offset(y = formOffset),
                 )
@@ -312,5 +376,12 @@ fun RegisterForm(
 @AllDevicePreviews
 @Composable
 fun RegisterScreenPreview() {
-    RegisterScreen()
+    RegisterScreen(
+        state = RegisterScreenState(),
+        event = emptyFlow(),
+        navigateToIntroScreen = {},
+        navigateToMainScreen = {},
+        navigateToLoginScreen = {},
+        onAction = {}
+    )
 }

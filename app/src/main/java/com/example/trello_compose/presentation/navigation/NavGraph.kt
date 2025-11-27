@@ -12,6 +12,7 @@ import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
+import com.example.trello_compose.presentation.screens.register.RegisterViewModel
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -57,8 +58,30 @@ fun NavGraph(
             )
         }
         composable<Route.RegisterScreen> {
+            val viewModel = koinViewModel<RegisterViewModel>()
+            val state = viewModel.state.collectAsStateWithLifecycle()
+            RegisterScreen(
+                state = state.value,
+                event = viewModel.event,
+                onAction = viewModel::onAction,
+                navigateToIntroScreen = {
+                    navController.navigate(Route.IntroScreen){
+                        popUpTo<Route.IntroScreen>{
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToMainScreen = {
 
-            RegisterScreen()
+                },
+                navigateToLoginScreen = {
+                    navController.navigate(Route.LoginScreen){
+                        popUpTo<Route.RegisterScreen>{
+                            inclusive = true
+                        }
+                    }
+                }
+            )
         }
     }
 
