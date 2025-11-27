@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
+import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -27,27 +28,37 @@ fun NavGraph(
 
         composable<Route.IntroScreen> {
             IntroScreen(
-                onSignUpClicked = {},
+                onSignUpClicked = { navController.navigate(Route.RegisterScreen) },
                 onSingInClicked = { navController.navigate(Route.LoginScreen) }
             )
         }
-        composable <Route.LoginScreen>{
+        composable<Route.LoginScreen> {
             val viewModel = koinViewModel<LoginViewModel>()
-            val state  = viewModel.state.collectAsStateWithLifecycle()
+            val state = viewModel.state.collectAsStateWithLifecycle()
             LoginScreen(
                 state = state.value,
                 event = viewModel.event,
                 onAction = viewModel::onAction,
                 navigateToIntroScreen = {
-                    navController.navigate(Route.IntroScreen){
-                        popUpTo<Route.IntroScreen>(){
+                    navController.navigate(Route.IntroScreen) {
+                        popUpTo<Route.IntroScreen>{
                             inclusive = true
                         }
                     }
                 },
                 navigateToMainScreen = {},
-                navigateToRegisterScreen = {}
+                navigateToRegisterScreen = {
+                    navController.navigate(Route.RegisterScreen) {
+                        popUpTo<Route.LoginScreen>{
+                            inclusive = true
+                        }
+                    }
+                }
             )
+        }
+        composable<Route.RegisterScreen> {
+
+            RegisterScreen()
         }
     }
 

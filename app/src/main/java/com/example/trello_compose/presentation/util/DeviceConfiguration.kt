@@ -2,8 +2,9 @@ package com.example.trello_compose.presentation.util
 
 import androidx.window.core.layout.WindowSizeClass
 
-enum class DeviceConfiguration {
-    PHONE_PORTRAIT, PHONE_LANDSCAPE, TABLET_PORTRAIT, TABLET_LANDSCAPE;
+enum class DeviceConfiguration(val isPhone: Boolean, val isLandscape: Boolean) {
+    PHONE_PORTRAIT(isPhone = true, isLandscape = false), PHONE_LANDSCAPE(isPhone = true, isLandscape = true),
+    TABLET_PORTRAIT(isPhone = false, isLandscape = false), TABLET_LANDSCAPE(isPhone = false, isLandscape = true);
 
     companion object {
         const val MIN_TABLET_WIDTH_PORTRAIT = 600

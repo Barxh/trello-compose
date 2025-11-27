@@ -8,4 +8,6 @@ sealed interface Route {
     data object IntroScreen: Route
     @Serializable
     data object LoginScreen: Route
+    @Serializable
+    data object RegisterScreen: Route
 }
