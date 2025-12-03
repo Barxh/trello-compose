@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
@@ -26,6 +27,7 @@ import com.example.trello_compose.R
 import com.example.trello_compose.presentation.common_components.SimpleButton
 import com.example.trello_compose.presentation.common_components.SimpleToolbar
 import com.example.trello_compose.presentation.theme.AppTypography
+import com.example.trello_compose.presentation.util.DeviceConfiguration
 
 
 @SuppressLint("SourceLockedOrientationActivity")
@@ -35,7 +37,9 @@ fun IntroScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? ComponentActivity
-
+    val deviceConfiguration = DeviceConfiguration.defineDeviceConfiguration(
+        currentWindowAdaptiveInfo().windowSizeClass
+    )
     DisposableEffect(Unit) {
         activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         onDispose {
@@ -49,7 +53,8 @@ fun IntroScreen(
         modifier = Modifier.background(color = MaterialTheme.colorScheme.background)
     ) {
         SimpleToolbar(
-            stringResource(R.string.intro_screen_title)
+            title = stringResource(R.string.intro_screen_title),
+            isPhone = deviceConfiguration.isPhone
         )
         AsyncImage(
             modifier = Modifier

@@ -48,7 +48,7 @@ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.
 google-fonts = { module = "androidx.compose.ui:ui-text-google-fonts", version.ref = "google-fonts"}
 
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
-koin-androidx-android = { module = "io.insert-koin:koin-androidx-android", version.ref = "koin"}
+koin-androidx-android = { module = "io.insert-koin:koin-android", version.ref = "koin"}
 koin-compose-navigation = { module = "io.insert-koin:koin-androidx-compose-navigation", version.ref = "koin" }
 
 retrofit2-retrofit = {group = "com.squareup.retrofit2", name = "retrofit", version.ref= "retrofit" }

@@ -22,4 +22,15 @@
     <string name="phone_label">Phone</string>
     <string name="phone_hint">+381612345678</string>
     <string name="register_has_account_text">Already have an account? Log in</string>
+    <string name="boards">Boards</string>
+    <string name="menu_description">Menu button</string>
+    <string name="search_button_description">Search button</string>
+    <string name="search">Search</string>
+    <string name="clear_search">Clear search</string>
+    <string name="user_image">User image</string>
+    <string name="user_profile">My profile</string>
+    <string name="logout">Log out</string>
+    <string name="board_image">Board image</string>
+    <string name="plus_icon">Plus icon</string>
+    <string name="add_board">Add board</string>
 </resources>
