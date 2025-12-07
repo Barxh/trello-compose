@@ -28,9 +28,10 @@ suspend inline fun <reified T> safeCall(
         in 200..299 -> {
             try {
                 val dto = response.body()
-                if (dto != null)
+                if (dto != null) {
                     Result.Success(dto)
-                else
+
+                } else
                     Result.Failure(DataError.Serialization)
             } catch (_: JsonConvertException) {
                 Result.Failure(DataError.Serialization)
@@ -43,6 +44,7 @@ suspend inline fun <reified T> safeCall(
 
         }
 
+        401 -> Result.Failure(DataError.Unauthorized)
         408 -> Result.Failure(DataError.RequestTimeout)
         429 -> Result.Failure(DataError.TooManyRequests)
         in 500..599 -> Result.Failure(DataError.Server)

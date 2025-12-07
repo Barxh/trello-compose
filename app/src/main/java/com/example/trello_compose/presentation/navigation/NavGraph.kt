@@ -1,9 +1,6 @@
 package com.example.trello_compose.presentation.navigation
 
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -12,6 +9,7 @@ import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreen
+import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -20,14 +18,12 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun NavGraph(
     navController: NavHostController,
-    innerPadding: PaddingValues,
     startDestination: Route
 ) {
 
     NavHost(
         navController = navController,
-        startDestination = startDestination,
-        modifier = Modifier.padding(paddingValues = innerPadding)
+        startDestination = startDestination
     ) {
 
         composable<Route.IntroScreen> {
@@ -50,8 +46,8 @@ fun NavGraph(
                         }
                     }
                 },
-                navigateToMainScreen = { token ->
-                    navController.navigate(Route.MainScreen(token = token))
+                navigateToMainScreen = {
+                    navController.navigate(Route.MainScreen)
                 },
                 navigateToRegisterScreen = {
                     navController.navigate(Route.RegisterScreen) {
@@ -76,8 +72,8 @@ fun NavGraph(
                         }
                     }
                 },
-                navigateToMainScreen = { token ->
-                    navController.navigate(Route.MainScreen(token = token))
+                navigateToMainScreen = {
+                    navController.navigate(Route.MainScreen)
                 },
                 navigateToLoginScreen = {
                     navController.navigate(Route.LoginScreen){
@@ -89,8 +85,49 @@ fun NavGraph(
             )
         }
         composable <Route.MainScreen>{
+            val viewModel = koinViewModel<MainScreenViewModel>()
+            val state = viewModel.state.collectAsStateWithLifecycle()
 
-            MainScreen()
+            MainScreen(
+                state = state.value,
+                onAction = viewModel::onAction,
+                event = viewModel.event,
+                navigateToMyProfileScreen = {
+                    navController.navigate(Route.MyProfileScreen)
+                },
+                navigateToBoardDetailsScreen = {
+                    navController.navigate(Route.BoardsDetailsScreen(it))
+                },
+                navigateToAddBoardScreen = {
+                    navController.navigate(Route.AddBoardScreen)
+                },
+                navigateToLoginScreen = {
+                    navController.navigate(Route.LoginScreen){
+                        popUpTo<Route.MainScreen>{
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToIntroScreen = {
+                    navController.navigate(Route.IntroScreen){
+                        popUpTo<Route.MainScreen>{
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
+
+        composable <Route.AddBoardScreen>{
+
+        }
+
+        composable <Route.MyProfileScreen>{
+
+        }
+        composable <Route.BoardsDetailsScreen>{
+//            val args = it.toRoute<Route.BoardsDetailsScreen>()
+//            val boardId = args.boardId
         }
     }
 

@@ -9,7 +9,6 @@ sealed interface RegisterScreenAction {
     data object EmailFieldUnFocused: RegisterScreenAction
     data class PasswordFieldValueChange(val change: String): RegisterScreenAction
     data object PasswordFieldUnFocused: RegisterScreenAction
-    data object StayLoggedInChange: RegisterScreenAction
     data object BackButtonClick: RegisterScreenAction
     data object AlreadyHaveAccLinkClick: RegisterScreenAction
     data object RegisterButtonClick: RegisterScreenAction

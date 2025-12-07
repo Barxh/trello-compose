@@ -6,5 +6,7 @@ sealed interface DataError : Error {
     data object NoInternet: DataError
     data object Server: DataError
     data object Serialization: DataError
+    data object Unauthorized : DataError
+
     data class Unknown(val errorMessage: String? = null): DataError
 }

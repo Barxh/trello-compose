@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
@@ -48,55 +49,63 @@ fun IntroScreen(
         }
     }
 
+    Scaffold(
+        topBar = {
+            SimpleToolbar(
+                title = stringResource(R.string.intro_screen_title),
+                isPhone = deviceConfiguration.isPhone
+            )
+        }
+    ){innerPadding ->
+        Column(
+            modifier = Modifier
+                .padding(innerPadding)
+                .background(color = MaterialTheme.colorScheme.background)
+        ) {
 
-    Column(
-        modifier = Modifier.background(color = MaterialTheme.colorScheme.background)
-    ) {
-        SimpleToolbar(
-            title = stringResource(R.string.intro_screen_title),
-            isPhone = deviceConfiguration.isPhone
-        )
-        AsyncImage(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(0.6f)
-                .padding(horizontal = 10.dp),
-            model = R.drawable.ic_task_image,
-            contentDescription = stringResource(R.string.task_image_description),
-            contentScale = ContentScale.Fit
-        )
-        Text(
-            text = stringResource(R.string.intro_screen_text),
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            textAlign = TextAlign.Center,
-            style = AppTypography.bodyMedium
-        )
-        Box(modifier = Modifier
-            .fillMaxSize()
-            .weight(0.2f)
-            .padding(vertical = 10.dp)) {
-            Column(Modifier.align(Alignment.BottomCenter)) {
-                SimpleButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 10.dp),
-                    onClick = onSignUpClicked,
-                    text = stringResource(R.string.sign_up)
-                )
-                SimpleButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 5.dp, horizontal = 10.dp),
-                    onClick = onSingInClicked,
-                    text = stringResource(R.string.sign_in)
-                )
+            AsyncImage(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(0.6f)
+                    .padding(horizontal = 10.dp),
+                model = R.drawable.ic_task_image,
+                contentDescription = stringResource(R.string.task_image_description),
+                contentScale = ContentScale.Fit
+            )
+            Text(
+                text = stringResource(R.string.intro_screen_text),
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                textAlign = TextAlign.Center,
+                style = AppTypography.bodyMedium
+            )
+            Box(modifier = Modifier
+                .fillMaxSize()
+                .weight(0.2f)
+                .padding(vertical = 10.dp)) {
+                Column(Modifier.align(Alignment.BottomCenter)) {
+                    SimpleButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp),
+                        onClick = onSignUpClicked,
+                        text = stringResource(R.string.sign_up)
+                    )
+                    SimpleButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 5.dp, horizontal = 10.dp),
+                        onClick = onSingInClicked,
+                        text = stringResource(R.string.sign_in)
+                    )
+                }
+
             }
 
+
         }
-
-
     }
+
 }

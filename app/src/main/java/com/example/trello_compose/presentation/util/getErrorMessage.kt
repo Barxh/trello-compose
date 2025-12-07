@@ -10,5 +10,6 @@ fun DataError.getErrorMessage(): String {
         DataError.Server -> "Server error occurred. Please try again later."
         DataError.TooManyRequests -> "Too many request. Please slow down."
         is DataError.Unknown -> "An unknown error occurred. ${this.errorMessage}"
+        DataError.Unauthorized -> "Your session has expired, please login again to continue managing your tasks."
     }
 }

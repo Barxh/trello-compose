@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBackIosNew
@@ -20,6 +22,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
@@ -37,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import com.example.trello_compose.R
 import com.example.trello_compose.presentation.common_components.SimpleButton
 import com.example.trello_compose.presentation.common_components.SimpleOutlineTextField
-import com.example.trello_compose.presentation.common_components.SimpleRadioButton
 import com.example.trello_compose.presentation.util.AllDevicePreviews
 import com.example.trello_compose.presentation.util.DeviceConfiguration
 import kotlinx.coroutines.flow.Flow
@@ -49,7 +51,7 @@ fun LoginScreen(
     event: Flow<LoginScreenEvents>,
     onAction: (LoginScreenActions) -> Unit,
     navigateToIntroScreen: () -> Unit,
-    navigateToMainScreen: (String) -> Unit,
+    navigateToMainScreen: () -> Unit,
     navigateToRegisterScreen: () -> Unit
 ) {
     val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
@@ -58,9 +60,9 @@ fun LoginScreen(
 
     LaunchedEffect(Unit) {
         event.collect { event ->
-            when(event){
+            when (event) {
                 LoginScreenEvents.NavigateToIntroScreen -> navigateToIntroScreen()
-                is LoginScreenEvents.NavigateToMainScreen -> navigateToMainScreen(event.token)
+                is LoginScreenEvents.NavigateToMainScreen -> navigateToMainScreen()
                 LoginScreenEvents.NavigateToRegisterScreen -> navigateToRegisterScreen()
                 is LoginScreenEvents.ShowToast -> {
                     Toast.makeText(context, event.message, Toast.LENGTH_SHORT).show()
@@ -68,123 +70,128 @@ fun LoginScreen(
             }
         }
     }
-    val isPhone = when(deviceConfiguration){
+    val isPhone = when (deviceConfiguration) {
         DeviceConfiguration.PHONE_PORTRAIT,
         DeviceConfiguration.PHONE_LANDSCAPE -> true
+
         DeviceConfiguration.TABLET_PORTRAIT,
         DeviceConfiguration.TABLET_LANDSCAPE -> false
     }
-    when (deviceConfiguration) {
-        DeviceConfiguration.PHONE_PORTRAIT,
-        DeviceConfiguration.TABLET_PORTRAIT -> {
+    Scaffold { innerPadding ->
+        when (deviceConfiguration) {
+            DeviceConfiguration.PHONE_PORTRAIT,
+            DeviceConfiguration.TABLET_PORTRAIT -> {
 
 
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-            ) {
-                HeaderSection(
-                    onBackButtonClick = {
-                        onAction(LoginScreenActions.BackButtonClicked)
-                    },
+                Column(
                     modifier = Modifier
-                        .weight(1f)
-                        .background(MaterialTheme.colorScheme.primary)
-                        .padding(10.dp),
-                    isPhone = isPhone
-                )
-                Box(
-                    modifier = Modifier
-                        .weight(2f)
-                        .background(Color.Transparent)
-                        .padding(horizontal = 10.dp)
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .windowInsetsPadding(WindowInsets(0)),
                 ) {
-                    LoginFormSection(
-                        emailText = state.email,
-                        onEmailTextChange = {
-                            onAction(
-                                LoginScreenActions.EmailTextFieldValueChange(
-                                    it
-                                )
-                            )
+                    HeaderSection(
+                        onBackButtonClick = {
+                            onAction(LoginScreenActions.BackButtonClicked)
                         },
-                        emailSupportText = state.emailSupportText,
-                        passwordText = state.password,
-                        onPasswordTextChange = {
-                            onAction(
-                                LoginScreenActions.PasswordTextFieldValueChange(
-                                    it
-                                )
-                            )
-                        },
-                        passwordSupportText = state.passwordSupportText,
-                        isPhone = isPhone,
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .offset(y = (-50).dp),
-                        onLoginClick = { onAction(LoginScreenActions.LogInButtonPressed) },
-                        onEmailUnFocused = {
-                            onAction(LoginScreenActions.EmailFieldUnFocused)
-                        },
-                        onPasswordUnFocus = {
-                            onAction(LoginScreenActions.PasswordFieldUnFocused)
-                        },
-                        stayLoggedIn = state.stayLoggedIn,
-                        onStayLoggedInChange = { onAction(LoginScreenActions.StayLoggedInPressed)}
+                            .weight(1f)
+                            .background(MaterialTheme.colorScheme.primary)
+                            .padding(10.dp),
+                        isPhone = isPhone
                     )
+                    Box(
+                        modifier = Modifier
+                            .weight(2f)
+                            .background(Color.Transparent)
+                            .padding(horizontal = 10.dp)
+                    ) {
+                        LoginFormSection(
+                            emailText = state.email,
+                            onEmailTextChange = {
+                                onAction(
+                                    LoginScreenActions.EmailTextFieldValueChange(
+                                        it
+                                    )
+                                )
+                            },
+                            emailSupportText = state.emailSupportText,
+                            passwordText = state.password,
+                            onPasswordTextChange = {
+                                onAction(
+                                    LoginScreenActions.PasswordTextFieldValueChange(
+                                        it
+                                    )
+                                )
+                            },
+                            passwordSupportText = state.passwordSupportText,
+                            isPhone = isPhone,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .offset(y = (-50).dp),
+                            onLoginClick = { onAction(LoginScreenActions.LogInButtonPressed) },
+                            onEmailUnFocused = {
+                                onAction(LoginScreenActions.EmailFieldUnFocused)
+                            },
+                            onPasswordUnFocus = {
+                                onAction(LoginScreenActions.PasswordFieldUnFocused)
+                            }
+                        )
+                    }
+
+
                 }
-
-
             }
-        }
 
-        DeviceConfiguration.PHONE_LANDSCAPE,
-        DeviceConfiguration.TABLET_LANDSCAPE -> {
-            Row(
-                modifier = Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-
-                HeaderSection(
-                    onBackButtonClick = {  },
+            DeviceConfiguration.PHONE_LANDSCAPE,
+            DeviceConfiguration.TABLET_LANDSCAPE -> {
+                Row(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .background(MaterialTheme.colorScheme.primary),
-                    isPhone = isPhone
-                )
-                Box(Modifier
-                    .weight(1f)
-                    .padding(horizontal = 15.dp)){
-                    LoginFormSection(
-                        emailText = state.email,
-                        onEmailTextChange = {
-                            onAction(LoginScreenActions.EmailTextFieldValueChange(it))
-                        },
-                        emailSupportText = state.emailSupportText,
-                        passwordText = state.password,
-                        onPasswordTextChange = {
-                            onAction(LoginScreenActions.PasswordTextFieldValueChange(it))
-                        },
-                        passwordSupportText = state.passwordSupportText,
-                        modifier = Modifier.align(Alignment.Center),
-                        onLoginClick = {
-                            onAction(LoginScreenActions.LogInButtonPressed)
-                        },
-                        isPhone = isPhone,
-                        onEmailUnFocused = {
-                            onAction(LoginScreenActions.EmailFieldUnFocused)
-                        },
-                        onPasswordUnFocus = {
-                            onAction(LoginScreenActions.PasswordFieldUnFocused)
-                        },
-                        stayLoggedIn = state.stayLoggedIn,
-                        onStayLoggedInChange = { onAction(LoginScreenActions.StayLoggedInPressed)}
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .windowInsetsPadding(WindowInsets(0)),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    HeaderSection(
+                        onBackButtonClick = { },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .background(MaterialTheme.colorScheme.primary),
+                        isPhone = isPhone
                     )
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .padding(horizontal = 15.dp)
+                    ) {
+                        LoginFormSection(
+                            emailText = state.email,
+                            onEmailTextChange = {
+                                onAction(LoginScreenActions.EmailTextFieldValueChange(it))
+                            },
+                            emailSupportText = state.emailSupportText,
+                            passwordText = state.password,
+                            onPasswordTextChange = {
+                                onAction(LoginScreenActions.PasswordTextFieldValueChange(it))
+                            },
+                            passwordSupportText = state.passwordSupportText,
+                            modifier = Modifier.align(Alignment.Center),
+                            onLoginClick = {
+                                onAction(LoginScreenActions.LogInButtonPressed)
+                            },
+                            isPhone = isPhone,
+                            onEmailUnFocused = {
+                                onAction(LoginScreenActions.EmailFieldUnFocused)
+                            },
+                            onPasswordUnFocus = {
+                                onAction(LoginScreenActions.PasswordFieldUnFocused)
+                            }
+                        )
+                    }
+
+
                 }
-
-
-
             }
         }
     }
@@ -209,13 +216,15 @@ fun HeaderSection(
                 tint = MaterialTheme.colorScheme.onPrimary
             )
         }
-        Box(Modifier.fillMaxSize()){
-            Column(Modifier
-                .align(Alignment.Center)
-                .offset(y = (-30).dp)) {
+        Box(Modifier.fillMaxSize()) {
+            Column(
+                Modifier
+                    .align(Alignment.Center)
+                    .offset(y = (-30).dp)
+            ) {
                 Text(
                     text = stringResource(R.string.login),
-                    style = if(isPhone) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displayLarge,
+                    style = if (isPhone) MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displayLarge,
                     color = MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.fillMaxWidth(),
@@ -224,7 +233,7 @@ fun HeaderSection(
                 Spacer(Modifier.height(20.dp))
                 Text(
                     text = stringResource(R.string.login_header_text),
-                    style = if(isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge,
+                    style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center
@@ -249,9 +258,7 @@ fun LoginFormSection(
     passwordSupportText: String,
     modifier: Modifier = Modifier,
     onLoginClick: () -> Unit,
-    isPhone: Boolean,
-    stayLoggedIn: Boolean,
-    onStayLoggedInChange: () -> Unit
+    isPhone: Boolean
 ) {
     Card(
         modifier = modifier,
@@ -289,18 +296,13 @@ fun LoginFormSection(
                 onUnFocus = onPasswordUnFocus
             )
 
-            SimpleRadioButton(
-                selected = stayLoggedIn,
-                onClick =  onStayLoggedInChange ,
-                label = stringResource(R.string.stay_logged_in),
-                isPhone = isPhone
-            )
+
 
             Spacer(Modifier.height(15.dp))
 
             Text(
                 text = stringResource(R.string.login_no_account_text),
-                style = if(isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge,
+                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
@@ -326,7 +328,7 @@ fun PreviewFunction() {
         state = LoginScreenState(),
         event = emptyFlow(),
         onAction = {},
-        navigateToIntroScreen = {  },
+        navigateToIntroScreen = { },
         navigateToMainScreen = {},
         navigateToRegisterScreen = {}
     )

@@ -1,11 +1,10 @@
 package com.example.trello_compose.presentation.screens.login
 
-import android.content.SharedPreferences
-import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quizapp.domain.util.onFailure
 import com.example.quizapp.domain.util.onSuccess
+import com.example.trello_compose.domain.repository.TokenRepository
 import com.example.trello_compose.domain.repository.TrelloApiRepository
 import com.example.trello_compose.presentation.util.getErrorMessage
 import kotlinx.coroutines.channels.Channel
@@ -17,7 +16,7 @@ import kotlinx.coroutines.launch
 
 class LoginViewModel(
     private val apiRepository: TrelloApiRepository,
-    private val pref: SharedPreferences
+    private val tokenRepository: TokenRepository
 ) : ViewModel() {
     private val _state = MutableStateFlow(LoginScreenState())
     val state = _state.asStateFlow()
@@ -38,14 +37,14 @@ class LoginViewModel(
                 viewModelScope.launch {
                     apiRepository.login(_state.value.email, _state.value.password)
                         .onSuccess { token ->
-                            if (_state.value.stayLoggedIn)
-                                pref.edit { putString("token", token.token) }
 
-                            _event.trySend(LoginScreenEvents.NavigateToMainScreen(token.token))
+                            tokenRepository.storeToken("Bearer " + token.token)
+
+                            _event.trySend(LoginScreenEvents.NavigateToMainScreen)
 
                         }.onFailure { error ->
-                        _event.trySend(LoginScreenEvents.ShowToast(error.getErrorMessage()))
-                    }
+                            _event.trySend(LoginScreenEvents.ShowToast(error.getErrorMessage()))
+                        }
                 }
             }
 
@@ -53,11 +52,6 @@ class LoginViewModel(
                 _state.update { it.copy(password = action.change) }
             }
 
-            LoginScreenActions.StayLoggedInPressed -> {
-                _state.update {
-                    it.copy(stayLoggedIn = !it.stayLoggedIn)
-                }
-            }
 
             LoginScreenActions.BackButtonClicked -> {
                 _event.trySend(LoginScreenEvents.NavigateToIntroScreen)

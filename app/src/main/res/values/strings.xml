@@ -33,4 +33,10 @@
     <string name="board_image">Board image</string>
     <string name="plus_icon">Plus icon</string>
     <string name="add_board">Add board</string>
+    <string name="error_button">Error button</string>
+    <string name="refresh_button">Refresh button</string>
+    <string name="refresh">Refresh</string>
+    <string name="relogin">Relogin</string>
+    <string name="relogin_button">Relogin button</string>
+    <string name="no_boards">There is no boards yet. Create board and start managing you activities.</string>
 </resources>

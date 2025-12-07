@@ -67,6 +67,7 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.kotlinx.datetime)
     implementation(libs.google.fonts)
+    implementation(libs.ktor.client)
 
     implementation(libs.bundles.coil)
     implementation(libs.bundles.koin)

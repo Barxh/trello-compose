@@ -1,7 +1,6 @@
 package com.example.trello_compose.presentation.common_components
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,7 +17,6 @@ fun SimpleToolbar(
     actions: @Composable (RowScope.() -> Unit) = {}
 ) {
     TopAppBar(
-        windowInsets = WindowInsets(0),
         title = {
             Text(
                 text = title,

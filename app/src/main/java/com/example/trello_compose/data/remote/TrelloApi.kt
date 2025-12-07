@@ -6,17 +6,23 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import com.example.trello_compose.data.remote.requests.user.LoginRequest
 import com.example.trello_compose.data.remote.requests.user.RegisterRequest
+import domain.model.Board
+import com.example.trello_compose.data.remote.requests.board.AddUserToBoardRequest
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
-import retrofit2.http.Header
 import retrofit2.http.Multipart
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Part
+import retrofit2.http.Path
 
 
 interface TrelloApi {
+    //          USER ROUTES CALLS
+    //=======================================
     @POST("/login")
     suspend fun login(@Body request: LoginRequest): Response<Token>
 
@@ -24,16 +30,48 @@ interface TrelloApi {
     suspend fun register(@Body request: RegisterRequest): Response<Token>
 
     @Multipart
-    @PUT("/user/:id")
+    @PUT("/user/{id}")
     suspend fun updateUser(
-        @Header("Authorization") token: String,
-        @Part image: MultipartBody.Part,
+        @Path("id") id: String,
+        @Part image: MultipartBody.Part?,
         @Part name: RequestBody,
-        @Part phone: RequestBody,
-        id: String
-    )
+        @Part phone: RequestBody
+    ): Response<User>
 
     @GET("/user")
-    suspend fun getUser(@Header("Authorization") token: String): User
+    suspend fun getUser(): Response<User>
+
+    //              BOARD ROUTES CALLS
+    //==================================================
+    @POST("board/{boardId}/member")
+    suspend fun addUserToBoard(@Path("boardId") boardId: String,@Body request: AddUserToBoardRequest): Response<Board>
+
+    @POST("board")
+    suspend fun createBoard(
+        @Part name: RequestBody,
+        @Part description: RequestBody,
+        @Part image: MultipartBody.Part
+    ): Response<Board>
+
+    @DELETE("board/{id}")
+    suspend fun deleteBoard(@Path("id") id: String): Response<Unit>
+
+    @GET("board/{id}")
+    suspend fun getBoardById(@Path("id") id:String): Response<Board>
+
+    @GET("board")
+    suspend fun getUsersBoards(): Response<List<Board>>
+
+    @DELETE("board/{boardId}/member/{email}")
+    suspend fun removeUserFromBoard(@Path("boardId") boardId: String, @Path("email") email: String): Response<Unit>
+
+    @PATCH("board/{boardId}")
+    suspend fun updateBoard(
+        @Path("boardId") boardId: String,
+        @Part name: RequestBody,
+        @Part description: RequestBody,
+        @Part imageURL: RequestBody,
+        @Part image: MultipartBody.Part
+    )
 
 }
