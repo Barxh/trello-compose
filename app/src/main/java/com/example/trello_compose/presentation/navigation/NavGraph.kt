@@ -5,6 +5,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.trello_compose.presentation.screens.add_board.AddBoardScreen
+import com.example.trello_compose.presentation.screens.add_board.AddBoardState
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
@@ -12,6 +14,7 @@ import com.example.trello_compose.presentation.screens.main.MainScreen
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
+import kotlinx.coroutines.flow.emptyFlow
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -120,6 +123,14 @@ fun NavGraph(
 
         composable <Route.AddBoardScreen>{
 
+
+
+            AddBoardScreen(
+                state = AddBoardState(),
+                event = emptyFlow(),
+                onAction = {},
+                navigateBack = {}
+            )
         }
 
         composable <Route.MyProfileScreen>{

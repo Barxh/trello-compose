@@ -312,7 +312,8 @@ fun LoginFormSection(
             SimpleButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onLoginClick,
-                text = stringResource(R.string.login)
+                text = stringResource(R.string.login),
+                isPhone = isPhone
             )
 
         }

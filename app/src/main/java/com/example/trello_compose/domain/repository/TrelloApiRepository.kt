@@ -3,8 +3,8 @@ package com.example.trello_compose.domain.repository
 import com.example.quizapp.domain.util.DataError
 import com.example.quizapp.domain.util.Result
 import domain.model.Board
-import domain.model.Token
-import domain.model.User
+import com.example.trello_compose.domain.model.Token
+import com.example.trello_compose.domain.model.User
 import java.io.File
 
 interface TrelloApiRepository {

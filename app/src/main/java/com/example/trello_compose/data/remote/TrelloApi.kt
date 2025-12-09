@@ -1,7 +1,7 @@
 package com.example.trello_compose.data.remote
 
-import domain.model.Token
-import domain.model.User
+import com.example.trello_compose.domain.model.Token
+import com.example.trello_compose.domain.model.User
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import com.example.trello_compose.data.remote.requests.user.LoginRequest

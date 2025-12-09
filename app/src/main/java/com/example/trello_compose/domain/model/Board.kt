@@ -1,5 +1,7 @@
 package domain.model
 
+import com.example.trello_compose.domain.model.Task
+import com.example.trello_compose.domain.model.User
 import kotlinx.serialization.Serializable
 
 @Serializable

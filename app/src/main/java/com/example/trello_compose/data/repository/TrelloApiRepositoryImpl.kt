@@ -8,8 +8,8 @@ import com.example.trello_compose.data.remote.requests.user.RegisterRequest
 import com.example.trello_compose.data.remote.safeCall
 import com.example.trello_compose.domain.repository.TrelloApiRepository
 import domain.model.Board
-import domain.model.Token
-import domain.model.User
+import com.example.trello_compose.domain.model.Token
+import com.example.trello_compose.domain.model.User
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody

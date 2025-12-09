@@ -370,7 +370,8 @@ fun RegisterForm(
             SimpleButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = onRegisterClick,
-                text = stringResource(R.string.register)
+                text = stringResource(R.string.register),
+                isPhone = isPhone
             )
 
         }

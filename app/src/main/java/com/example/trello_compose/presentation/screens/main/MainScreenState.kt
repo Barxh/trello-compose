@@ -1,7 +1,7 @@
 package com.example.trello_compose.presentation.screens.main
 
 import domain.model.Board
-import domain.model.User
+import com.example.trello_compose.domain.model.User
 
 data class MainScreenState(
     val boards: List<Board> = emptyList(),

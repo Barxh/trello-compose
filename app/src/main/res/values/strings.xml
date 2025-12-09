@@ -39,4 +39,10 @@
     <string name="relogin">Relogin</string>
     <string name="relogin_button">Relogin button</string>
     <string name="no_boards">There is no boards yet. Create board and start managing you activities.</string>
+    <string name="description">Description</string>
+    <string name="pick_image">Pick image</string>
+    <string name="team_image">Team image</string>
+    <string name="remove">Remove</string>
+    <string name="choose_another_image">Choose another image</string>
+    <string name="pick_image_description">Tap to pick image</string>
 </resources>

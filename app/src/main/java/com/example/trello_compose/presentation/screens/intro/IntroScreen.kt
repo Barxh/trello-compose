@@ -91,14 +91,16 @@ fun IntroScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 10.dp),
                         onClick = onSignUpClicked,
-                        text = stringResource(R.string.sign_up)
+                        text = stringResource(R.string.sign_up),
+                        isPhone = deviceConfiguration.isPhone
                     )
                     SimpleButton(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 5.dp, horizontal = 10.dp),
                         onClick = onSingInClicked,
-                        text = stringResource(R.string.sign_in)
+                        text = stringResource(R.string.sign_in),
+                        deviceConfiguration.isPhone
                     )
                 }
 

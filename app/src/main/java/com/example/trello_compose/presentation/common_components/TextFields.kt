@@ -1,6 +1,6 @@
 package com.example.trello_compose.presentation.common_components
 
-import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
@@ -13,6 +13,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,7 +41,8 @@ fun SimpleOutlineTextField(
     isPasswordField: Boolean = false,
     supportingText: String = "",
     keyboardType: KeyboardType = KeyboardType.Unspecified,
-    onUnFocus: () -> Unit = {}
+    onUnFocus: () -> Unit = {},
+    minLines: Int = 1
 ) {
     var isPasswordVisible by remember {
         mutableStateOf(false)
@@ -49,8 +52,8 @@ fun SimpleOutlineTextField(
     }
 
     OutlinedTextField(
-        modifier = modifier.onFocusChanged{ focusState ->
-            if (isFocused && !focusState.isFocused){
+        modifier = modifier.onFocusChanged { focusState ->
+            if (isFocused && !focusState.isFocused) {
                 onUnFocus()
             }
             isFocused = focusState.isFocused
@@ -97,6 +100,7 @@ fun SimpleOutlineTextField(
             '*'
         )
         else VisualTransformation.None,
+        minLines = minLines,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, showKeyboardOnFocus = true),
         shape = RoundedCornerShape(10.dp),
         colors = OutlinedTextFieldDefaults.colors(
@@ -138,6 +142,71 @@ fun SimpleOutlineTextField(
                 handleColor = MaterialTheme.colorScheme.primary,
                 backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)
             )
+        )
+    )
+}
+
+
+@Composable
+fun SimpleTextField(
+    onValueChange: (String) -> Unit,
+    value: String,
+    isPhone: Boolean,
+    modifier: Modifier = Modifier,
+    hint: String = "",
+    label: String = "",
+    keyboardType: KeyboardType = KeyboardType.Unspecified,
+) {
+    TextField(
+        modifier = modifier,
+        value = value,
+        onValueChange = onValueChange,
+        label = {
+            Text(
+                modifier = Modifier.background(Color.Transparent),
+                text = label,
+                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
+            )
+        },
+        placeholder = {
+            if (hint.isNotEmpty()) Text(
+                text = hint,
+                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
+            )
+        },
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        colors = TextFieldDefaults.colors(
+            // TEXT
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+            errorTextColor = MaterialTheme.colorScheme.onSurface,
+
+            // LABEL
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
+            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            errorLabelColor = MaterialTheme.colorScheme.error,
+
+            // PLACEHOLDER
+            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+
+            // ICON
+            focusedTrailingIconColor = MaterialTheme.colorScheme.primary,
+            unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            errorTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+
+            //INDICATOR
+            focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+            unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+            errorIndicatorColor = MaterialTheme.colorScheme.error,
+
+            // CURSOR
+            cursorColor = MaterialTheme.colorScheme.primary,
+
+            //CONTAINER
+            focusedContainerColor = MaterialTheme.colorScheme.outlineVariant,
+            unfocusedContainerColor = MaterialTheme.colorScheme.outlineVariant,
+            errorContainerColor = MaterialTheme.colorScheme.outlineVariant,
         )
     )
 }
