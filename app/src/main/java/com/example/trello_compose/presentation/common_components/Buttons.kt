@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.trello_compose.presentation.theme.AppTypography
 
 @Composable
 fun SimpleButton(modifier: Modifier = Modifier, onClick: () -> Unit, text: String, isPhone: Boolean) {

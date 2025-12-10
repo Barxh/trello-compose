@@ -6,7 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.trello_compose.presentation.screens.add_board.AddBoardScreen
-import com.example.trello_compose.presentation.screens.add_board.AddBoardState
+import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
@@ -14,7 +14,6 @@ import com.example.trello_compose.presentation.screens.main.MainScreen
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
-import kotlinx.coroutines.flow.emptyFlow
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -44,7 +43,7 @@ fun NavGraph(
                 onAction = viewModel::onAction,
                 navigateToIntroScreen = {
                     navController.navigate(Route.IntroScreen) {
-                        popUpTo<Route.IntroScreen>{
+                        popUpTo<Route.IntroScreen> {
                             inclusive = true
                         }
                     }
@@ -54,7 +53,7 @@ fun NavGraph(
                 },
                 navigateToRegisterScreen = {
                     navController.navigate(Route.RegisterScreen) {
-                        popUpTo<Route.LoginScreen>{
+                        popUpTo<Route.LoginScreen> {
                             inclusive = true
                         }
                     }
@@ -69,8 +68,8 @@ fun NavGraph(
                 event = viewModel.event,
                 onAction = viewModel::onAction,
                 navigateToIntroScreen = {
-                    navController.navigate(Route.IntroScreen){
-                        popUpTo<Route.IntroScreen>{
+                    navController.navigate(Route.IntroScreen) {
+                        popUpTo<Route.IntroScreen> {
                             inclusive = true
                         }
                     }
@@ -79,15 +78,15 @@ fun NavGraph(
                     navController.navigate(Route.MainScreen)
                 },
                 navigateToLoginScreen = {
-                    navController.navigate(Route.LoginScreen){
-                        popUpTo<Route.RegisterScreen>{
+                    navController.navigate(Route.LoginScreen) {
+                        popUpTo<Route.RegisterScreen> {
                             inclusive = true
                         }
                     }
                 }
             )
         }
-        composable <Route.MainScreen>{
+        composable<Route.MainScreen> {
             val viewModel = koinViewModel<MainScreenViewModel>()
             val state = viewModel.state.collectAsStateWithLifecycle()
 
@@ -105,15 +104,15 @@ fun NavGraph(
                     navController.navigate(Route.AddBoardScreen)
                 },
                 navigateToLoginScreen = {
-                    navController.navigate(Route.LoginScreen){
-                        popUpTo<Route.MainScreen>{
+                    navController.navigate(Route.LoginScreen) {
+                        popUpTo<Route.MainScreen> {
                             inclusive = true
                         }
                     }
                 },
                 navigateToIntroScreen = {
-                    navController.navigate(Route.IntroScreen){
-                        popUpTo<Route.MainScreen>{
+                    navController.navigate(Route.IntroScreen) {
+                        popUpTo<Route.MainScreen> {
                             inclusive = true
                         }
                     }
@@ -121,22 +120,28 @@ fun NavGraph(
             )
         }
 
-        composable <Route.AddBoardScreen>{
-
-
+        composable<Route.AddBoardScreen> {
+            val viewModel = koinViewModel<AddBoardViewModel>()
+            val state = viewModel.state.collectAsStateWithLifecycle()
 
             AddBoardScreen(
-                state = AddBoardState(),
-                event = emptyFlow(),
-                onAction = {},
-                navigateBack = {}
+                state = state.value,
+                event = viewModel.event,
+                onAction = viewModel::onAction,
+                navigateBack = {
+                    navController.navigate(Route.MainScreen) {
+                        popUpTo<Route.MainScreen> {
+                            inclusive = true
+                        }
+                    }
+                }
             )
         }
 
-        composable <Route.MyProfileScreen>{
+        composable<Route.MyProfileScreen> {
 
         }
-        composable <Route.BoardsDetailsScreen>{
+        composable<Route.BoardsDetailsScreen> {
 //            val args = it.toRoute<Route.BoardsDetailsScreen>()
 //            val boardId = args.boardId
         }

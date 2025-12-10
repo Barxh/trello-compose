@@ -1,10 +1,10 @@
 package com.example.trello_compose.presentation.screens.add_board
 
-import java.io.File
+import android.net.Uri
 
 data class AddBoardState(
     val name: String = "",
     val description: String = "",
-    val image: File? = null,
+    val image: Uri? = null,
     val isLoading: Boolean = false
 )

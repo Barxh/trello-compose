@@ -48,7 +48,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.trello_compose.R
-import com.example.trello_compose.data.util.Constants.BASE_URL
 import com.example.trello_compose.presentation.common_components.LoadingScreen
 import com.example.trello_compose.presentation.common_components.ReLoginErrorScreen
 import com.example.trello_compose.presentation.common_components.RefreshErrorScreen
@@ -351,12 +350,13 @@ fun MainScreenContent(
                     ) {
 
                         AsyncImage(
-                            model = BASE_URL + board.image,
+                            model = board.image,
                             contentDescription = stringResource(R.string.board_image),
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
                                 .size(width = 60.dp, height = 40.dp),
-                            placeholder = painterResource(R.drawable.img_team_placeholder)
+                            placeholder = painterResource(R.drawable.img_team_placeholder),
+                            error = painterResource(R.drawable.img_team_placeholder),
                         )
 
 

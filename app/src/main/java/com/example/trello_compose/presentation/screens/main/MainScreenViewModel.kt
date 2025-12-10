@@ -110,7 +110,9 @@ class MainScreenViewModel(
             with(_state) {
 
                 api.getBoards().onSuccess { boards ->
-                        update { it.copy(boards = boards) }
+                        update { it.copy(boards = boards.map { it.copy(
+                            image = BASE_URL+it.image
+                        ) }) }
                         originalBoards = boards
                     }.onFailure { error ->
                         if (error is DataError.Unauthorized) {

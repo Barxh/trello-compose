@@ -9,6 +9,7 @@ import com.example.trello_compose.data.util.Constants.BASE_URL
 import com.example.trello_compose.data.util.Constants.SHARED_PREFERENCES_NAME
 import com.example.trello_compose.domain.repository.TokenRepository
 import com.example.trello_compose.domain.repository.TrelloApiRepository
+import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
@@ -48,4 +49,5 @@ val koinModule = module{
     viewModelOf(::LoginViewModel)
     viewModelOf(::RegisterViewModel)
     viewModelOf(::MainScreenViewModel)
+    viewModelOf(::AddBoardViewModel)
 }

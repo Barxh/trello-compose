@@ -1,11 +1,11 @@
 package com.example.trello_compose.presentation.screens.add_board
 
+import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -29,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -57,7 +56,7 @@ fun AddBoardScreen(
     )
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
-        onAction(AddBoardAction.PickImage(context, uri))
+        onAction(AddBoardAction.PickImage(uri))
     }
 
     LaunchedEffect(Unit) {
@@ -65,7 +64,7 @@ fun AddBoardScreen(
             when (pickedEvent) {
                 AddBoardEvent.NavigateBack -> navigateBack()
                 is AddBoardEvent.ShowToast -> {
-                    Toast.makeText(context, pickedEvent.message, Toast.LENGTH_SHORT)
+                    Toast.makeText(context, pickedEvent.message, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -147,7 +146,7 @@ fun LandscapeAddBoardContent(
     isLandscape: Boolean,
     description: String,
     onDescriptionChange: (String) -> Unit,
-    image: File?,
+    image: Uri?,
     onPickImageClicked: () -> Unit,
     onRemoveImageClicked: () -> Unit
 ) {
@@ -201,7 +200,7 @@ fun AddBoardForm(
     isPhone: Boolean,
     description: String,
     onDescriptionChange: (String) -> Unit,
-    image: File?,
+    image: Uri?,
     onPickImageClicked: () -> Unit,
     onRemoveImageClicked: () -> Unit
 ) {
@@ -240,7 +239,7 @@ fun AddBoardForm(
 @Composable
 fun AddBoardScreenPreview() {
     AddBoardScreen(
-        state = AddBoardState(), //image = File("/storage/emulated/0/Download/test.txt")
+        state = AddBoardState(image = Uri.fromFile(File("/storage/emulated/0/Download/test.txt"))), //image =
         event = emptyFlow(),
         onAction = {},
         navigateBack = {}

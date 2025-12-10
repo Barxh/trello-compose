@@ -1,6 +1,6 @@
 package com.example.trello_compose.presentation.screens.add_board.components
 
-import androidx.compose.foundation.background
+import android.net.Uri
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,18 +25,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.trello_compose.R
+import com.example.trello_compose.data.util.getFileName
 import com.example.trello_compose.presentation.common_components.SimpleButton
-import java.io.File
 
 @Composable
 fun AddBoardImagePickerSection(
     modifier: Modifier = Modifier,
-    image: File?,
+    image: Uri?,
     onPickImageClicked: () -> Unit,
     onRemoveImageClicked: () -> Unit,
     isPhone: Boolean
@@ -106,7 +107,7 @@ fun EmptyImagePicker(
 @Composable
 fun PickedImagePicker(
     modifier: Modifier = Modifier,
-    image: File,
+    image: Uri,
     onRemoveButtonClick: () -> Unit,
     onPickImageClicked: () -> Unit,
     isPhone: Boolean
@@ -118,7 +119,7 @@ fun PickedImagePicker(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = image.name,
+                text = image.getFileName(LocalContext.current) ?: "",
                 color = MaterialTheme.colorScheme.primary,
                 style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
             )

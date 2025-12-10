@@ -46,11 +46,12 @@ interface TrelloApi {
     @POST("board/{boardId}/member")
     suspend fun addUserToBoard(@Path("boardId") boardId: String,@Body request: AddUserToBoardRequest): Response<Board>
 
+    @Multipart
     @POST("board")
     suspend fun createBoard(
-        @Part name: RequestBody,
-        @Part description: RequestBody,
-        @Part image: MultipartBody.Part
+        @Part("name") name: RequestBody,
+        @Part("description") description: RequestBody,
+        @Part image: MultipartBody.Part?
     ): Response<Board>
 
     @DELETE("board/{id}")
@@ -65,6 +66,7 @@ interface TrelloApi {
     @DELETE("board/{boardId}/member/{email}")
     suspend fun removeUserFromBoard(@Path("boardId") boardId: String, @Path("email") email: String): Response<Unit>
 
+    @Multipart
     @PATCH("board/{boardId}")
     suspend fun updateBoard(
         @Path("boardId") boardId: String,
