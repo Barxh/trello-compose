@@ -12,6 +12,7 @@ import com.example.trello_compose.domain.repository.TrelloApiRepository
 import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
+import com.example.trello_compose.presentation.screens.my_profile.MyProfileViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
@@ -50,4 +51,5 @@ val koinModule = module{
     viewModelOf(::RegisterViewModel)
     viewModelOf(::MainScreenViewModel)
     viewModelOf(::AddBoardViewModel)
+    viewModelOf(::MyProfileViewModel)
 }

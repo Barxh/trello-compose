@@ -35,7 +35,8 @@ interface TrelloApi {
         @Path("id") id: String,
         @Part image: MultipartBody.Part?,
         @Part("name") name: RequestBody,
-        @Part("phone") phone: RequestBody
+        @Part("phone") phone: RequestBody,
+        @Part("oldImage") oldImage: RequestBody
     ): Response<User>
 
     @GET("/user")

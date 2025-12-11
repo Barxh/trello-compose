@@ -54,18 +54,20 @@ class TrelloApiRepositoryImpl(
         id: String,
         name: String,
         phone: String,
-        imageFile: Uri?
+        imageFile: Uri?,
+        oldImage: String
     ): Result<User, DataError> {
         val nameBody = name.toRequestBody("text/plain".toMediaType())
         val phoneBody = phone.toRequestBody("text/plain".toMediaType())
+        val oldImageBody = oldImage.toRequestBody("text/plain".toMediaType())
         val imagePart = imageFile?.toMultipart(context, "image")
-
         return safeCall {
             api.updateUser(
                 id = id,
                 name = nameBody,
                 phone = phoneBody,
-                image = imagePart
+                image = imagePart,
+                oldImage = oldImageBody
             )
         }
     }
