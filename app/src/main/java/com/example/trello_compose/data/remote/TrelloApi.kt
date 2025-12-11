@@ -34,8 +34,8 @@ interface TrelloApi {
     suspend fun updateUser(
         @Path("id") id: String,
         @Part image: MultipartBody.Part?,
-        @Part name: RequestBody,
-        @Part phone: RequestBody
+        @Part("name") name: RequestBody,
+        @Part("phone") phone: RequestBody
     ): Response<User>
 
     @GET("/user")

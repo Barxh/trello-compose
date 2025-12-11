@@ -45,4 +45,7 @@
     <string name="remove">Remove</string>
     <string name="choose_another_image">Choose another image</string>
     <string name="pick_image_description">Tap to pick image</string>
+    <string name="edit_user_image">Edit user image</string>
+    <string name="user_data">User data</string>
+    <string name="update">Update</string>
 </resources>

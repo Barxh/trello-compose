@@ -9,16 +9,13 @@ import com.example.trello_compose.data.remote.requests.user.LoginRequest
 import com.example.trello_compose.data.remote.requests.user.RegisterRequest
 import com.example.trello_compose.data.remote.safeCall
 import com.example.trello_compose.data.util.toMultipart
-import com.example.trello_compose.domain.repository.TrelloApiRepository
-import domain.model.Board
 import com.example.trello_compose.domain.model.Token
 import com.example.trello_compose.domain.model.User
+import com.example.trello_compose.domain.repository.TrelloApiRepository
+import domain.model.Board
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
-import okhttp3.MultipartBody
-import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.io.File
 
 class TrelloApiRepositoryImpl(
     private val api: TrelloApi,
@@ -37,12 +34,16 @@ class TrelloApiRepositoryImpl(
         email: String,
         password: String
     ): Result<Token, DataError> {
-        return safeCall { api.register(RegisterRequest(
-            name = name,
-            email = email,
-            password = password,
-            phone = phone
-        )) }
+        return safeCall {
+            api.register(
+                RegisterRequest(
+                    name = name,
+                    email = email,
+                    password = password,
+                    phone = phone
+                )
+            )
+        }
     }
 
     override suspend fun getUser(): Result<User, DataError> {
@@ -53,20 +54,13 @@ class TrelloApiRepositoryImpl(
         id: String,
         name: String,
         phone: String,
-        imageFile: File?
-    ): Result<User, DataError>
-    {
+        imageFile: Uri?
+    ): Result<User, DataError> {
+        val nameBody = name.toRequestBody("text/plain".toMediaType())
+        val phoneBody = phone.toRequestBody("text/plain".toMediaType())
+        val imagePart = imageFile?.toMultipart(context, "image")
+
         return safeCall {
-
-            val nameBody = name.toRequestBody("text/plain".toMediaType())
-
-            val phoneBody = phone.toRequestBody("text/plain".toMediaType())
-
-            val imagePart = imageFile?.let {
-                val requestFile = it.asRequestBody("image/*".toMediaType())
-                MultipartBody.Part.createFormData("image", it.name, requestFile)
-            }
-
             api.updateUser(
                 id = id,
                 name = nameBody,

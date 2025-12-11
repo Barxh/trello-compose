@@ -12,8 +12,11 @@ import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreen
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
+import com.example.trello_compose.presentation.screens.my_profile.MyProfileScreen
+import com.example.trello_compose.presentation.screens.my_profile.MyProfileState
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
+import kotlinx.coroutines.flow.emptyFlow
 import org.koin.androidx.compose.koinViewModel
 
 
@@ -140,6 +143,26 @@ fun NavGraph(
 
         composable<Route.MyProfileScreen> {
 
+
+            MyProfileScreen(
+                state = MyProfileState(),
+                onAction = {},
+                navigateBack = {
+                    navController.navigate(Route.MainScreen) {
+                        popUpTo<Route.MainScreen> {
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToLoginScreen = {
+                    navController.navigate(Route.LoginScreen) {
+                        popUpTo<Route.MainScreen> {
+                            inclusive = true
+                        }
+                    }
+                },
+                event = emptyFlow(),
+            )
         }
         composable<Route.BoardsDetailsScreen> {
 //            val args = it.toRoute<Route.BoardsDetailsScreen>()

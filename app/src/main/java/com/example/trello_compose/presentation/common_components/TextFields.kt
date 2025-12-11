@@ -42,7 +42,8 @@ fun SimpleOutlineTextField(
     supportingText: String = "",
     keyboardType: KeyboardType = KeyboardType.Unspecified,
     onUnFocus: () -> Unit = {},
-    minLines: Int = 1
+    minLines: Int = 1,
+    enabled: Boolean = true
 ) {
     var isPasswordVisible by remember {
         mutableStateOf(false)
@@ -64,6 +65,7 @@ fun SimpleOutlineTextField(
         label = {
             if (label.isNotEmpty()) Text(
                 text = label,
+                modifier = Modifier.background(Color.Transparent),
                 style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
             )
         },
@@ -103,21 +105,23 @@ fun SimpleOutlineTextField(
         minLines = minLines,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, showKeyboardOnFocus = true),
         shape = RoundedCornerShape(10.dp),
+        enabled = enabled,
         colors = OutlinedTextFieldDefaults.colors(
             // TEXT
             focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            disabledTextColor = MaterialTheme.colorScheme.outline,
             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
             errorTextColor = MaterialTheme.colorScheme.onSurface,
 
             // LABEL
             focusedLabelColor = MaterialTheme.colorScheme.primary,
+            disabledLabelColor = MaterialTheme.colorScheme.outline,
             unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
             errorLabelColor = MaterialTheme.colorScheme.error,
 
             // PLACEHOLDER
             focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
             unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-
             // ICON
 
             focusedTrailingIconColor = MaterialTheme.colorScheme.primary,
@@ -127,6 +131,7 @@ fun SimpleOutlineTextField(
             // OUTLINE / BORDER
             focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = Color.Transparent,
+            disabledBorderColor = MaterialTheme.colorScheme.outline,
             errorBorderColor = MaterialTheme.colorScheme.error,
 
             // CURSOR
@@ -156,7 +161,9 @@ fun SimpleTextField(
     hint: String = "",
     label: String = "",
     keyboardType: KeyboardType = KeyboardType.Unspecified,
-) {
+    enabled: Boolean = true,
+
+    ) {
     TextField(
         modifier = modifier,
         value = value,
@@ -175,6 +182,7 @@ fun SimpleTextField(
             )
         },
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        enabled = enabled,
         colors = TextFieldDefaults.colors(
             // TEXT
             focusedTextColor = MaterialTheme.colorScheme.onSurface,

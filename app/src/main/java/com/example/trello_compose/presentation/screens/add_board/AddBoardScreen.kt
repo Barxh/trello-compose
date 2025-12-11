@@ -206,20 +206,20 @@ fun AddBoardForm(
 ) {
     Column(modifier = modifier) {
         SimpleTextField(
-            modifier = Modifier.fillMaxWidth(),
-            value = name,
             onValueChange = onNameChange,
+            value = name,
             isPhone = isPhone,
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(R.string.name_label),
             keyboardType = KeyboardType.Text
         )
         Spacer(modifier = Modifier.height(15.dp))
 
         SimpleTextField(
-            modifier = Modifier.fillMaxWidth(),
-            value = description,
             onValueChange = onDescriptionChange,
+            value = description,
             isPhone = isPhone,
+            modifier = Modifier.fillMaxWidth(),
             label = stringResource(R.string.description),
             keyboardType = KeyboardType.Text
         )

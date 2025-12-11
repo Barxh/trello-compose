@@ -18,7 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SimpleButton(modifier: Modifier = Modifier, onClick: () -> Unit, text: String, isPhone: Boolean) {
+fun SimpleButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+    text: String,
+    isPhone: Boolean,
+    enabled: Boolean = true
+) {
     Button(
         colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primary,
@@ -26,7 +32,8 @@ fun SimpleButton(modifier: Modifier = Modifier, onClick: () -> Unit, text: Strin
         ),
         modifier = modifier,
         onClick = onClick,
-        shape = RoundedCornerShape(10)
+        shape = RoundedCornerShape(10),
+        enabled = enabled
     ) {
         Box(
             modifier = Modifier
