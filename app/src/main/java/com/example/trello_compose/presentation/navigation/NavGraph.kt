@@ -168,6 +168,7 @@ fun NavGraph(
                 event = viewModel.event,
             )
         }
+
         composable<Route.BoardsDetailsScreen> {
             val args = it.toRoute<Route.BoardsDetailsScreen>()
             val boardId = args.boardId
