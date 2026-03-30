@@ -5,6 +5,7 @@ import android.net.Uri
 import com.example.quizapp.domain.util.DataError
 import com.example.quizapp.domain.util.Result
 import com.example.trello_compose.data.remote.TrelloApi
+import com.example.trello_compose.data.remote.requests.board.AddUserToBoardRequest
 import com.example.trello_compose.data.remote.requests.card.CreateCardRequest
 import com.example.trello_compose.data.remote.requests.task.CreateTaskRequest
 import com.example.trello_compose.data.remote.requests.task.ReorderTaskRequest
@@ -141,6 +142,20 @@ class TrelloApiRepositoryImpl(
         card: Card
     ): Result<Board, DataError> {
         return safeCall { api.reorderCards(boardId, card) }
+    }
+
+    override suspend fun removeMemberFromBoard(
+        boardId: String,
+        email: String
+    ): Result<Unit, DataError> {
+        return safeCall { api.removeUserFromBoard(boardId, email) }
+    }
+
+    override suspend fun addMemberToBoard(
+        boardId: String,
+        email: String
+    ): Result<Board, DataError> {
+        return safeCall { api.addUserToBoard(boardId, AddUserToBoardRequest(email)) }
     }
 
 

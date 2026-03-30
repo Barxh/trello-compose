@@ -10,6 +10,8 @@ import com.example.trello_compose.presentation.screens.add_board.AddBoardScreen
 import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
 import com.example.trello_compose.presentation.screens.board_details.BoardDetailsScreen
 import com.example.trello_compose.presentation.screens.board_details.BoardDetailsViewModel
+import com.example.trello_compose.presentation.screens.board_members.BoardMembersScreen
+import com.example.trello_compose.presentation.screens.board_members.BoardMembersViewModel
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
@@ -20,6 +22,7 @@ import com.example.trello_compose.presentation.screens.my_profile.MyProfileViewM
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.ParametersDefinition
 import org.koin.core.parameter.parametersOf
 
 
@@ -206,8 +209,23 @@ fun NavGraph(
 
 
         composable<Route.BoardsMembersScreen> {
-//            val args = it.toRoute<Route.BoardsMembersScreen>()
-//            val boardId = args.boardId
+            val args = it.toRoute<Route.BoardsMembersScreen>()
+            val boardId = args.boardId
+            val viewModel = koinViewModel<BoardMembersViewModel>(parameters = {parametersOf(boardId)})
+            val state = viewModel.state.collectAsStateWithLifecycle()
+
+            BoardMembersScreen(
+                state = state.value,
+                onAction = viewModel::onAction,
+                eventFlow = viewModel.event,
+                navigateBack = {
+                    navController.navigate(Route.BoardsDetailsScreen(boardId)){
+                        popUpTo(Route.BoardsMembersScreen(boardId)){
+                            inclusive = true
+                        }
+                    }
+                }
+            )
         }
 
         composable<Route.BoardsInfoScreen> {

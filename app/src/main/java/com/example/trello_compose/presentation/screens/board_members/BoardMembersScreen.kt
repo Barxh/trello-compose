@@ -1,6 +1,7 @@
 package com.example.trello_compose.presentation.screens.board_members
 
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -73,6 +74,7 @@ fun BoardMembersScreen(
             }
         }
     }
+    BackHandler(onBack = {onAction(BoardMembersAction.BackButtonClick)})
     when {
         state.errorMessage.isNotEmpty() -> ErrorScreen(
             errorMessage = state.errorMessage,
@@ -252,7 +254,7 @@ fun MemberItem(
                 )
                 if (isOwner && !isAdmin) {
                     IconButton(
-                        onClick = { onDeleteMemberClick(user.id) }) {
+                        onClick = { onDeleteMemberClick(user.email) }) {
                         Icon(
                             imageVector = Icons.Default.HorizontalRule,
                             contentDescription = stringResource(R.string.delete),

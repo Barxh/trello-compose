@@ -27,6 +27,9 @@ suspend inline fun <reified T> safeCall(
     return when (response.code()) {
         in 200..299 -> {
             try {
+                if (T::class == Unit::class) {
+                    return Result.Success(Unit as T)
+                }
                 val dto = response.body()
                 if (dto != null) {
                     Result.Success(dto)

@@ -1,6 +1,7 @@
 package com.example.trello_compose.presentation.common_components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
@@ -36,20 +38,21 @@ fun ConfirmationDialog(
     Dialog(onDismissRequest = dismissDialog) {
         Column(
             modifier = Modifier
-                .width(260.dp)
+                .width(300.dp)
                 .background(Color.White)
         ) {
             Box(
-                Modifier
+                Modifier.padding(horizontal = 10.dp)
                     .fillMaxWidth()
                     .height(150.dp)
+
             ) {
                 Text(
                     modifier = Modifier.align(Alignment.Center),
                     text = dialogText,
                     autoSize = TextAutoSize.StepBased(
-                        minFontSize = if (isPhone) MaterialTheme.typography.titleMedium.fontSize else MaterialTheme.typography.headlineMedium.fontSize,
-                        maxFontSize = if (isPhone) MaterialTheme.typography.titleLarge.fontSize else MaterialTheme.typography.headlineLarge.fontSize
+                        minFontSize = if (isPhone) MaterialTheme.typography.titleSmall.fontSize else MaterialTheme.typography.headlineSmall.fontSize,
+                        maxFontSize = if (isPhone) MaterialTheme.typography.titleMedium.fontSize else MaterialTheme.typography.headlineMedium.fontSize
                     ),
                     overflow = TextOverflow.Visible,
                     textAlign = TextAlign.Center
@@ -65,36 +68,43 @@ fun ConfirmationDialog(
                     .fillMaxWidth()
                     .height(50.dp)
             ) {
-                Button(modifier = Modifier.weight(1f), onClick = dismissDialog) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        Text(
-                            modifier = Modifier.align(Alignment.Center),
-                            text = stringResource(R.string.cancel),
-                            autoSize = TextAutoSize.StepBased(
-                                minFontSize = if (isPhone) MaterialTheme.typography.bodyMedium.fontSize else MaterialTheme.typography.titleMedium.fontSize,
-                                maxFontSize = if (isPhone) MaterialTheme.typography.bodyLarge.fontSize else MaterialTheme.typography.titleLarge.fontSize
-                            ),
 
-                            )
-                    }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clickable(onClick = dismissDialog)
+                ) {
+                    Text(
+                        modifier = Modifier.align(Alignment.Center),
+                        text = stringResource(R.string.cancel),
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = if (isPhone) MaterialTheme.typography.bodySmall.fontSize else MaterialTheme.typography.titleSmall.fontSize,
+                            maxFontSize = if (isPhone) MaterialTheme.typography.bodyMedium.fontSize else MaterialTheme.typography.titleMedium.fontSize
+                        )
+                    )
                 }
+
                 VerticalDivider(
                     modifier = Modifier.fillMaxHeight(),
                     thickness = 1.dp,
                     color = MaterialTheme.colorScheme.outline
                 )
-                Button(modifier = Modifier.weight(1f), onClick = onConfirmButtonClick) {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        Text(
-                            modifier = Modifier.align(Alignment.Center),
-                            text = stringResource(R.string.confirm),
-                            autoSize = TextAutoSize.StepBased(
-                                minFontSize = if (isPhone) MaterialTheme.typography.bodyMedium.fontSize else MaterialTheme.typography.titleMedium.fontSize,
-                                maxFontSize = if (isPhone) MaterialTheme.typography.bodyLarge.fontSize else MaterialTheme.typography.titleLarge.fontSize
-                            )
+
+                Box(modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clickable(onClick = onConfirmButtonClick)) {
+                    Text(
+                        modifier = Modifier.align(Alignment.Center),
+                        text = stringResource(R.string.confirm),
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = if (isPhone) MaterialTheme.typography.bodySmall.fontSize else MaterialTheme.typography.titleSmall.fontSize,
+                            maxFontSize = if (isPhone) MaterialTheme.typography.bodyMedium.fontSize else MaterialTheme.typography.titleMedium.fontSize
                         )
-                    }
+                    )
                 }
+
             }
         }
     }

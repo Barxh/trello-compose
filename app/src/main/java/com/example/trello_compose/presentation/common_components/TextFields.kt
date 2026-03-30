@@ -169,11 +169,13 @@ fun SimpleTextField(
         value = value,
         onValueChange = onValueChange,
         label = {
-            Text(
-                modifier = Modifier.background(Color.Transparent),
-                text = label,
-                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
-            )
+            if (label.isNotEmpty()) {
+                Text(
+                    modifier = Modifier.background(Color.Transparent),
+                    text = label,
+                    style = if (isPhone) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium
+                )
+            }
         },
         placeholder = {
             if (hint.isNotEmpty()) Text(
