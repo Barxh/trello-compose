@@ -5,10 +5,15 @@ import android.net.Uri
 import com.example.quizapp.domain.util.DataError
 import com.example.quizapp.domain.util.Result
 import com.example.trello_compose.data.remote.TrelloApi
+import com.example.trello_compose.data.remote.requests.card.CreateCardRequest
+import com.example.trello_compose.data.remote.requests.task.CreateTaskRequest
+import com.example.trello_compose.data.remote.requests.task.ReorderTaskRequest
+import com.example.trello_compose.data.remote.requests.task.UpdateTaskRequest
 import com.example.trello_compose.data.remote.requests.user.LoginRequest
 import com.example.trello_compose.data.remote.requests.user.RegisterRequest
 import com.example.trello_compose.data.remote.safeCall
 import com.example.trello_compose.data.util.toMultipart
+import com.example.trello_compose.domain.model.Card
 import com.example.trello_compose.domain.model.Token
 import com.example.trello_compose.domain.model.User
 import com.example.trello_compose.domain.repository.TrelloApiRepository
@@ -85,6 +90,57 @@ class TrelloApiRepositoryImpl(
         val descriptionPart = description.toRequestBody("text/plain".toMediaTypeOrNull())
         val imagePart = image?.toMultipart(context, "image")
         return safeCall { api.createBoard(namePart, descriptionPart, imagePart) }
+    }
+
+    override suspend fun deleteTask(
+        boardId: String,
+        taskId: String
+    ): Result<Board, DataError> {
+        return safeCall { api.deleteTask(boardId, taskId) }
+    }
+
+    override suspend fun getBoardById(boardId: String): Result<Board, DataError> {
+        return safeCall { api.getBoardById(boardId)}
+    }
+
+    override suspend fun createCard(
+        boardId: String,
+        taskId: String,
+        cardName: String,
+        position: Int
+    ): Result<Board, DataError> {
+        return safeCall { api.createCard(boardId, taskId, CreateCardRequest(name = cardName, position = position)) }
+    }
+
+    override suspend fun createTask(
+        boardId: String,
+        taskName: String,
+        position: Int
+    ): Result<Board, DataError> {
+        return safeCall { api.createTask(boardId, CreateTaskRequest(title = taskName, position = position)) }
+    }
+
+    override suspend fun updateTask(
+        boardId: String,
+        taskId: String,
+        title: String
+    ): Result<Unit, DataError> {
+        return safeCall { api.updateTask(boardId, taskId, UpdateTaskRequest(title = title)) }
+    }
+
+    override suspend fun reorderTasks(
+        boardId: String,
+        taskId: String,
+        position: Int
+    ): Result<Board, DataError> {
+        return safeCall { api.reorderTask(boardId, taskId, ReorderTaskRequest(position = position)) }
+    }
+
+    override suspend fun reorderCards(
+        boardId: String,
+        card: Card
+    ): Result<Board, DataError> {
+        return safeCall { api.reorderCards(boardId, card) }
     }
 
 

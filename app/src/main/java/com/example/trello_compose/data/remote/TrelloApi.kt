@@ -8,6 +8,11 @@ import com.example.trello_compose.data.remote.requests.user.LoginRequest
 import com.example.trello_compose.data.remote.requests.user.RegisterRequest
 import domain.model.Board
 import com.example.trello_compose.data.remote.requests.board.AddUserToBoardRequest
+import com.example.trello_compose.data.remote.requests.card.CreateCardRequest
+import com.example.trello_compose.data.remote.requests.task.CreateTaskRequest
+import com.example.trello_compose.data.remote.requests.task.ReorderTaskRequest
+import com.example.trello_compose.data.remote.requests.task.UpdateTaskRequest
+import com.example.trello_compose.domain.model.Card
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -76,5 +81,30 @@ interface TrelloApi {
         @Part imageURL: RequestBody,
         @Part image: MultipartBody.Part
     )
+
+
+    //              TASK ROUTES CALLS
+    //==================================================
+    @DELETE("board/{boardId}/task/{taskId}")
+    suspend fun deleteTask(@Path("boardId") boardId: String, @Path("taskId") taskId: String): Response<Board>
+
+    @POST("board/{boardId}/task")
+    suspend fun createTask(@Path("boardId") boardId: String, @Body request: CreateTaskRequest): Response<Board>
+
+    @PATCH("board/{boardId}/task/{taskId}")
+    suspend fun updateTask(@Path("boardId") boardId: String, @Path("taskId") taskId: String, @Body request: UpdateTaskRequest): Response<Unit>
+
+    @PATCH("board/{boardId}/task/{taskId}/reorder")
+    suspend fun reorderTask(@Path("boardId") boardId: String, @Path("taskId") taskId: String, @Body request: ReorderTaskRequest): Response<Board>
+
+
+
+    //              CARD ROUTES CALLS
+    //==================================================
+    @POST("board/{boardId}/task/{taskId}/card")
+    suspend fun createCard(@Path("boardId") boardId: String, @Path("taskId") taskId: String, @Body request: CreateCardRequest): Response<Board>
+
+    @PUT("board/{boardId}/card/reorder")
+    suspend fun reorderCards(@Path("boardId") boardId: String, @Body request: Card): Response<Board>
 
 }

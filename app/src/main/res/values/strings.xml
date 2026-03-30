@@ -48,4 +48,21 @@
     <string name="edit_user_image">Edit user image</string>
     <string name="user_data">User data</string>
     <string name="update">Update</string>
+    <string name="clear_button">Clear button</string>
+    <string name="confirm_button">Confirm button</string>
+    <string name="sync_button">Sync button</string>
+    <string name="more_button">More options button</string>
+    <string name="info_icon">Info icon</string>
+    <string name="board_info">Board Info</string>
+    <string name="people_icon">People icon</string>
+    <string name="members">Members</string>
+    <string name="add_card">Add Card</string>
+    <string name="add_list">Add List</string>
+    <string name="rename_list">Rename List</string>
+    <string name="card_has_description">Card has description icon</string>
+    <string name="user_assigned_to_card">User is assigned to this card icon</string>
+    <string name="one_or_more_left">One or more left to display</string>
+    <string name="delete">Delete</string>
+    <string name="card_name">Card name</string>
+    <string name="list_name">List name</string>
 </resources>

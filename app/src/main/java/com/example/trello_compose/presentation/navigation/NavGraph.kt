@@ -5,20 +5,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.example.trello_compose.presentation.screens.add_board.AddBoardScreen
 import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
+import com.example.trello_compose.presentation.screens.board_details.BoardDetailsScreen
+import com.example.trello_compose.presentation.screens.board_details.BoardDetailsViewModel
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import com.example.trello_compose.presentation.screens.login.LoginScreen
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreen
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
 import com.example.trello_compose.presentation.screens.my_profile.MyProfileScreen
-import com.example.trello_compose.presentation.screens.my_profile.MyProfileState
 import com.example.trello_compose.presentation.screens.my_profile.MyProfileViewModel
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
-import kotlinx.coroutines.flow.emptyFlow
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 
 @Composable
@@ -167,9 +169,57 @@ fun NavGraph(
             )
         }
         composable<Route.BoardsDetailsScreen> {
-//            val args = it.toRoute<Route.BoardsDetailsScreen>()
+            val args = it.toRoute<Route.BoardsDetailsScreen>()
+            val boardId = args.boardId
+            val viewModel =
+                koinViewModel<BoardDetailsViewModel>(parameters = { parametersOf(boardId) })
+            val state = viewModel.state.collectAsStateWithLifecycle()
+            BoardDetailsScreen(
+                state = state.value,
+                event = viewModel.event,
+                onAction = viewModel::onAction,
+                navigateBack = { navController.navigateUp() },
+                navigateToBoardInfo = {
+                    navController.navigate(Route.BoardsInfoScreen(it)) {
+                        popUpTo(Route.BoardsDetailsScreen(boardId)) {
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToMembersList = {
+                    navController.navigate(Route.BoardsMembersScreen(boardId)) {
+                        popUpTo(Route.BoardsDetailsScreen(boardId)) {
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToCardScreen = { cardId ->
+                    navController.navigate(Route.CardScreen(boardId = boardId, cardId = cardId)) {
+                        popUpTo(Route.BoardsDetailsScreen(boardId)) {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
+
+
+        composable<Route.BoardsMembersScreen> {
+//            val args = it.toRoute<Route.BoardsMembersScreen>()
 //            val boardId = args.boardId
         }
-    }
 
+        composable<Route.BoardsInfoScreen> {
+//            val args = it.toRoute<Route.BoardsInfoScreen>()
+//            val boardId = args.boardId
+        }
+
+        composable<Route.CardScreen> {
+//            val args = it.toRoute<Route.CardScreen>()
+//            val boardId = args.boardId
+//            val cardId = args.cardId
+
+        }
+    }
 }
+
