@@ -8,7 +8,7 @@ import com.example.trello_compose.data.util.Constants.BASE_URL
 import com.example.trello_compose.domain.model.User
 import com.example.trello_compose.domain.repository.TrelloApiRepository
 import com.example.trello_compose.presentation.util.getErrorMessage
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

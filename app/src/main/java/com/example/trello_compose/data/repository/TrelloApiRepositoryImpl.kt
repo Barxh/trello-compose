@@ -18,7 +18,7 @@ import com.example.trello_compose.domain.model.Card
 import com.example.trello_compose.domain.model.Token
 import com.example.trello_compose.domain.model.User
 import com.example.trello_compose.domain.repository.TrelloApiRepository
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody

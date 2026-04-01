@@ -6,7 +6,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import com.example.trello_compose.data.remote.requests.user.LoginRequest
 import com.example.trello_compose.data.remote.requests.user.RegisterRequest
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 import com.example.trello_compose.data.remote.requests.board.AddUserToBoardRequest
 import com.example.trello_compose.data.remote.requests.card.CreateCardRequest
 import com.example.trello_compose.data.remote.requests.task.CreateTaskRequest

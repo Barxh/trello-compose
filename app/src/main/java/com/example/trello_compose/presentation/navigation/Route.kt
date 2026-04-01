@@ -19,7 +19,7 @@ sealed interface Route {
     @Serializable
     data class BoardsDetailsScreen(val boardId: String): Route
     @Serializable
-    data class BoardsInfoScreen(val boardId: String): Route
+    data class BoardInfoScreen(val boardId: String): Route
     @Serializable
     data class BoardsMembersScreen(val boardId: String): Route
     @Serializable

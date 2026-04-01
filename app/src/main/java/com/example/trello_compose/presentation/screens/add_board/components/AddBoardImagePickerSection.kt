@@ -35,20 +35,24 @@ import com.example.trello_compose.data.util.getFileName
 import com.example.trello_compose.presentation.common_components.SimpleButton
 
 @Composable
-fun AddBoardImagePickerSection(
+fun BoardImagePickerSection(
     modifier: Modifier = Modifier,
-    image: Uri?,
+    image: Any?,
     onPickImageClicked: () -> Unit,
     onRemoveImageClicked: () -> Unit,
     isPhone: Boolean
 ) {
     Column(modifier = modifier) {
-        if (image == null) {
+        if (image == null || (image is String && image.isEmpty())) {
             EmptyImagePicker(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)
-                    .border(width = 1.dp, color = MaterialTheme.colorScheme.outline, shape = RoundedCornerShape(10.dp)),
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outline,
+                        shape = RoundedCornerShape(10.dp)
+                    ),
                 pickImageClicked = onPickImageClicked,
                 isPhone = isPhone
             )
@@ -78,7 +82,10 @@ fun EmptyImagePicker(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(vertical = 8.dp)
+        ) {
             Text(
                 modifier = Modifier.padding(start = 25.dp),
                 text = stringResource(R.string.pick_image),
@@ -98,7 +105,9 @@ fun EmptyImagePicker(
             model = R.drawable.img_team_placeholder,
             contentDescription = stringResource(R.string.team_image),
             contentScale = ContentScale.Fit,
-            modifier = Modifier.size(width = 48.dp, height = 36.dp).padding(end = 10.dp)
+            modifier = Modifier
+                .size(width = 48.dp, height = 36.dp)
+                .padding(end = 10.dp)
         )
 
     }
@@ -107,7 +116,7 @@ fun EmptyImagePicker(
 @Composable
 fun PickedImagePicker(
     modifier: Modifier = Modifier,
-    image: Uri,
+    image: Any,
     onRemoveButtonClick: () -> Unit,
     onPickImageClicked: () -> Unit,
     isPhone: Boolean
@@ -119,16 +128,22 @@ fun PickedImagePicker(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = image.getFileName(LocalContext.current) ?: "",
+                text = when (image) {
+                    is Uri -> image.getFileName(LocalContext.current) ?: ""
+                    is String -> image.substringAfterLast("/")
+                    else -> ""
+                },
                 color = MaterialTheme.colorScheme.primary,
                 style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
             )
             AsyncImage(
-                modifier = Modifier.border(
-                    width = 1.dp,
-                    color = MaterialTheme.colorScheme.outline,
-                    shape = RoundedCornerShape(5.dp)
-                ).clip(RoundedCornerShape(5.dp)),
+                modifier = Modifier
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outline,
+                        shape = RoundedCornerShape(5.dp)
+                    )
+                    .clip(RoundedCornerShape(5.dp)),
                 model = image,
                 contentDescription = stringResource(R.string.team_image),
                 contentScale = ContentScale.Fit,
@@ -136,32 +151,33 @@ fun PickedImagePicker(
                 error = painterResource(R.drawable.img_team_placeholder)
             )
         }
-        Spacer(modifier = Modifier.height(5.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End,
-            verticalAlignment = Alignment.CenterVertically
+    }
+    Spacer(modifier = Modifier.height(5.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Button(
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+            shape = RoundedCornerShape(5.dp),
+            onClick = onRemoveButtonClick
         ) {
-            Button(
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                shape = RoundedCornerShape(5.dp),
-                onClick = onRemoveButtonClick
-            ) {
-                Text(
-                    text = stringResource(R.string.remove),
-                    color = MaterialTheme.colorScheme.onError,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                    style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
-                )
-            }
-            Spacer(modifier = Modifier.width(5.dp))
-            SimpleButton(
-                onClick = onPickImageClicked,
-                text = stringResource(R.string.choose_another_image),
-                isPhone = isPhone
+            Text(
+                text = stringResource(R.string.remove),
+                color = MaterialTheme.colorScheme.onError,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                style = if (isPhone) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleLarge
             )
         }
+        Spacer(modifier = Modifier.width(5.dp))
+        SimpleButton(
+            onClick = onPickImageClicked,
+            text = stringResource(R.string.choose_another_image),
+            isPhone = isPhone
+        )
     }
-
 }
+
+
 

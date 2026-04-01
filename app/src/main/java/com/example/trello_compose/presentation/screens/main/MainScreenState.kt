@@ -1,6 +1,6 @@
 package com.example.trello_compose.presentation.screens.main
 
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 import com.example.trello_compose.domain.model.User
 
 data class MainScreenState(

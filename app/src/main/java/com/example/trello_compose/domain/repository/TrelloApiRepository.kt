@@ -6,7 +6,7 @@ import com.example.quizapp.domain.util.Result
 import com.example.trello_compose.domain.model.Card
 import com.example.trello_compose.domain.model.Token
 import com.example.trello_compose.domain.model.User
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 
 interface TrelloApiRepository {
     suspend fun login(email: String, password: String): Result<Token, DataError>

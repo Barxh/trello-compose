@@ -22,7 +22,6 @@ import com.example.trello_compose.presentation.screens.my_profile.MyProfileViewM
 import com.example.trello_compose.presentation.screens.register.RegisterScreen
 import com.example.trello_compose.presentation.screens.register.RegisterViewModel
 import org.koin.androidx.compose.koinViewModel
-import org.koin.core.parameter.ParametersDefinition
 import org.koin.core.parameter.parametersOf
 
 
@@ -43,6 +42,7 @@ fun NavGraph(
                 onSingInClicked = { navController.navigate(Route.LoginScreen) }
             )
         }
+
         composable<Route.LoginScreen> {
             val viewModel = koinViewModel<LoginViewModel>()
             val state = viewModel.state.collectAsStateWithLifecycle()
@@ -69,6 +69,7 @@ fun NavGraph(
                 }
             )
         }
+
         composable<Route.RegisterScreen> {
             val viewModel = koinViewModel<RegisterViewModel>()
             val state = viewModel.state.collectAsStateWithLifecycle()
@@ -95,6 +96,7 @@ fun NavGraph(
                 }
             )
         }
+
         composable<Route.MainScreen> {
             val viewModel = koinViewModel<MainScreenViewModel>()
             val state = viewModel.state.collectAsStateWithLifecycle()
@@ -184,7 +186,7 @@ fun NavGraph(
                 onAction = viewModel::onAction,
                 navigateBack = { navController.navigateUp() },
                 navigateToBoardInfo = {
-                    navController.navigate(Route.BoardsInfoScreen(it)) {
+                    navController.navigate(Route.BoardInfoScreen(it)) {
                         popUpTo(Route.BoardsDetailsScreen(boardId)) {
                             inclusive = true
                         }
@@ -228,7 +230,7 @@ fun NavGraph(
             )
         }
 
-        composable<Route.BoardsInfoScreen> {
+        composable<Route.BoardInfoScreen> {
 //            val args = it.toRoute<Route.BoardsInfoScreen>()
 //            val boardId = args.boardId
         }

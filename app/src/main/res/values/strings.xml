@@ -72,4 +72,9 @@
     <string name="confirm">Confirm</string>
     <string name="add">Add</string>
     <string name="board_members">Board Members</string>
+    <string name="edit_board_info">Edit Board Info Button</string>
+    <string name="delete_board">Delete Board Button</string>
+    <string name="created_by">Created by:</string>
+    <string name="no_description">There is no description for this board yet.</string>
+    <string name="edit_board">Edit Board</string>
 </resources>

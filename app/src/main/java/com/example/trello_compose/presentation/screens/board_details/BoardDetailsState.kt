@@ -4,7 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.IntSize
 import com.example.trello_compose.domain.model.Card
 import com.example.trello_compose.domain.model.User
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 
 data class BoardDetailsState(
     val user: User = User(),

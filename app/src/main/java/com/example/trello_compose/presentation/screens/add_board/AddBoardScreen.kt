@@ -37,7 +37,7 @@ import com.example.trello_compose.R
 import com.example.trello_compose.presentation.common_components.SimpleButton
 import com.example.trello_compose.presentation.common_components.SimpleTextField
 import com.example.trello_compose.presentation.common_components.SimpleToolbar
-import com.example.trello_compose.presentation.screens.add_board.components.AddBoardImagePickerSection
+import com.example.trello_compose.presentation.screens.add_board.components.BoardImagePickerSection
 import com.example.trello_compose.presentation.util.AllDevicePreviews
 import com.example.trello_compose.presentation.util.DeviceConfiguration
 import kotlinx.coroutines.flow.Flow
@@ -92,7 +92,7 @@ fun AddBoardScreen(
 
         when (deviceConfiguration) {
             DeviceConfiguration.PHONE_PORTRAIT -> {
-                AddBoardForm(
+                BoardForm(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(
@@ -158,7 +158,7 @@ fun LandscapeAddBoardContent(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.background),
             elevation = CardDefaults.elevatedCardElevation(defaultElevation = 10.dp)
         ) {
-            AddBoardForm(
+            BoardForm(
                 modifier = Modifier
                     .padding(all = if(isPhone) 15.dp else 30.dp),
                 name = name,
@@ -193,14 +193,14 @@ fun AddBoardToolbar(isPhone: Boolean, onBackButtonClicked: () -> Unit) {
 }
 
 @Composable
-fun AddBoardForm(
+fun BoardForm(
     modifier: Modifier = Modifier,
     name: String,
     onNameChange: (String) -> Unit,
     isPhone: Boolean,
     description: String,
     onDescriptionChange: (String) -> Unit,
-    image: Uri?,
+    image: Any?,
     onPickImageClicked: () -> Unit,
     onRemoveImageClicked: () -> Unit
 ) {
@@ -225,7 +225,7 @@ fun AddBoardForm(
         )
 
         Spacer(modifier = Modifier.height(15.dp))
-        AddBoardImagePickerSection(
+        BoardImagePickerSection(
             image = image,
             onPickImageClicked = onPickImageClicked,
             onRemoveImageClicked = onRemoveImageClicked,

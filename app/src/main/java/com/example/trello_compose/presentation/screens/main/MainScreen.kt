@@ -55,7 +55,7 @@ import com.example.trello_compose.presentation.screens.main.components.MainScree
 import com.example.trello_compose.presentation.screens.main.components.MainScreenToolbar
 import com.example.trello_compose.presentation.util.AllDevicePreviews
 import com.example.trello_compose.presentation.util.DeviceConfiguration
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch

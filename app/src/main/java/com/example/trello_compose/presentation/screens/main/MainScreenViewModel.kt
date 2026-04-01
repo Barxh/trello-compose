@@ -15,7 +15,7 @@ import com.example.trello_compose.presentation.screens.main.MainScreenEvent.Navi
 import com.example.trello_compose.presentation.screens.main.MainScreenEvent.NavigateToLoginScreen
 import com.example.trello_compose.presentation.screens.main.MainScreenEvent.NavigateToMyProfileScreen
 import com.example.trello_compose.presentation.util.getErrorMessage
-import domain.model.Board
+import com.example.trello_compose.domain.model.Board
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
