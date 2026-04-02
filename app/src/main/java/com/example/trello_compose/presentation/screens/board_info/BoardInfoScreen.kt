@@ -1,5 +1,6 @@
 package com.example.trello_compose.presentation.screens.board_info
 
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -306,7 +307,7 @@ fun BoardInfoViewContent(
                         color = MaterialTheme.colorScheme.outlineVariant,
                         shape = CircleShape
                     ),
-                boardImage = board.name
+                boardImage = board.image
             )
             BoardTitle(
                 modifier = Modifier
@@ -346,7 +347,10 @@ fun BoardImage(modifier: Modifier = Modifier, boardImage: String) {
         modifier = modifier,
         contentScale = ContentScale.Fit,
         placeholder = painterResource(R.drawable.img_team_placeholder),
-        error = painterResource(R.drawable.img_team_placeholder)
+        error = painterResource(R.drawable.img_team_placeholder),
+        onError = {
+            Log.e("Image", "${it.result.throwable.message}|| $boardImage")
+        }
     )
 }
 

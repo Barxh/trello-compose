@@ -14,11 +14,11 @@ import com.example.trello_compose.data.remote.requests.user.LoginRequest
 import com.example.trello_compose.data.remote.requests.user.RegisterRequest
 import com.example.trello_compose.data.remote.safeCall
 import com.example.trello_compose.data.util.toMultipart
+import com.example.trello_compose.domain.model.Board
 import com.example.trello_compose.domain.model.Card
 import com.example.trello_compose.domain.model.Token
 import com.example.trello_compose.domain.model.User
 import com.example.trello_compose.domain.repository.TrelloApiRepository
-import com.example.trello_compose.domain.model.Board
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -156,6 +156,24 @@ class TrelloApiRepositoryImpl(
         email: String
     ): Result<Board, DataError> {
         return safeCall { api.addUserToBoard(boardId, AddUserToBoardRequest(email)) }
+    }
+
+    override suspend fun deleteBoard(boardId: String): Result<Unit, DataError> {
+        return safeCall { api.deleteBoard(boardId) }
+    }
+
+    override suspend fun editBoard(
+        boardId: String,
+        name: String,
+        description: String,
+        image: Uri?,
+        imageURL: String
+    ): Result<Board, DataError> {
+        val namePart = name.toRequestBody("text/plain".toMediaTypeOrNull())
+        val descriptionPart = description.toRequestBody("text/plain".toMediaTypeOrNull())
+        val imageUrlPart = imageURL.toRequestBody("text/plain".toMediaTypeOrNull())
+        val imagePart = image?.toMultipart(context, "image")
+        return safeCall { api.updateBoard(boardId = boardId, name = namePart, description = descriptionPart, image = imagePart, imageURL = imageUrlPart) }
     }
 
 

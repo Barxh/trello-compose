@@ -11,6 +11,7 @@ import com.example.trello_compose.domain.repository.TokenRepository
 import com.example.trello_compose.domain.repository.TrelloApiRepository
 import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
 import com.example.trello_compose.presentation.screens.board_details.BoardDetailsViewModel
+import com.example.trello_compose.presentation.screens.board_info.BoardInfoViewModel
 import com.example.trello_compose.presentation.screens.board_members.BoardMembersViewModel
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
@@ -65,6 +66,12 @@ val koinModule = module{
         BoardMembersViewModel(
             boardId = params.get(),
             apiRepository = get()
+        )
+    }
+    viewModel { params->
+        BoardInfoViewModel(
+            boardId = params.get(),
+            apiRepository = get(),
         )
     }
 }

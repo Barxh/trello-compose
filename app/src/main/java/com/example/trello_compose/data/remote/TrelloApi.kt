@@ -76,11 +76,11 @@ interface TrelloApi {
     @PATCH("board/{boardId}")
     suspend fun updateBoard(
         @Path("boardId") boardId: String,
-        @Part name: RequestBody,
-        @Part description: RequestBody,
-        @Part imageURL: RequestBody,
-        @Part image: MultipartBody.Part
-    )
+        @Part("name") name: RequestBody,
+        @Part("description") description: RequestBody,
+        @Part("imageURL") imageURL: RequestBody,
+        @Part image: MultipartBody.Part?
+    ): Response<Board>
 
 
     //              TASK ROUTES CALLS

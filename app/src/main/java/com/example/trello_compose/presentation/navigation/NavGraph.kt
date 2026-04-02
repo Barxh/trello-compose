@@ -10,6 +10,8 @@ import com.example.trello_compose.presentation.screens.add_board.AddBoardScreen
 import com.example.trello_compose.presentation.screens.add_board.AddBoardViewModel
 import com.example.trello_compose.presentation.screens.board_details.BoardDetailsScreen
 import com.example.trello_compose.presentation.screens.board_details.BoardDetailsViewModel
+import com.example.trello_compose.presentation.screens.board_info.BoardInfoScreen
+import com.example.trello_compose.presentation.screens.board_info.BoardInfoViewModel
 import com.example.trello_compose.presentation.screens.board_members.BoardMembersScreen
 import com.example.trello_compose.presentation.screens.board_members.BoardMembersViewModel
 import com.example.trello_compose.presentation.screens.intro.IntroScreen
@@ -231,8 +233,29 @@ fun NavGraph(
         }
 
         composable<Route.BoardInfoScreen> {
-//            val args = it.toRoute<Route.BoardsInfoScreen>()
-//            val boardId = args.boardId
+            val args = it.toRoute<Route.BoardInfoScreen>()
+            val boardId = args.boardId
+            val viewModel = koinViewModel<BoardInfoViewModel>(parameters = {parametersOf(boardId)})
+            val state = viewModel.state.collectAsStateWithLifecycle()
+            BoardInfoScreen(
+                state = state.value,
+                onAction = viewModel::onAction,
+                eventFlow = viewModel.event,
+                navigateBack = {
+                    navController.navigate(Route.BoardsDetailsScreen(boardId)){
+                        popUpTo<Route.BoardInfoScreen>{
+                            inclusive = true
+                        }
+                    }
+                },
+                navigateToMainScreen = {
+                    navController.navigate(Route.MainScreen){
+                        popUpTo<Route.BoardInfoScreen>{
+                            inclusive = true
+                        }
+                    }
+                }
+            )
         }
 
         composable<Route.CardScreen> {

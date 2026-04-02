@@ -24,4 +24,6 @@ interface TrelloApiRepository {
     suspend fun reorderCards(boardId: String, card: Card): Result<Board, DataError>
     suspend fun removeMemberFromBoard(boardId: String, email: String): Result<Unit, DataError>
     suspend fun addMemberToBoard(boardId: String, email: String): Result<Board, DataError>
+    suspend fun deleteBoard(boardId: String): Result<Unit, DataError>
+    suspend fun editBoard(boardId: String, name: String, description: String, image: Uri?, imageURL: String): Result<Board, DataError>
 }
