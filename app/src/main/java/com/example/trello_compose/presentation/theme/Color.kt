@@ -219,7 +219,14 @@ val surfaceContainerHighestDark = Color(0xFF323539)
 //val surfaceContainerHighDarkHighContrast = Color(0xFF383C40)
 //val surfaceContainerHighestDarkHighContrast = Color(0xFF44474C)
 
-
+val cardColors = listOf(
+    Color.Green,
+    Color.Yellow,
+    Color(0xFFFFA500),
+    Color.Red.copy(alpha = 0.7f),
+    Color(0xFF800080),
+    Color.Blue
+)
 
 
 

@@ -77,4 +77,13 @@
     <string name="created_by">Created by:</string>
     <string name="no_description">There is no description for this board yet.</string>
     <string name="edit_board">Edit Board</string>
+    <string name="add_card_description">Add card description</string>
+    <string name="labels">Labels</string>
+    <string name="due_date">Due date\n</string>
+    <string name="card_details">Card details</string>
+    <string name="edit_card">Edit card</string>
+    <string name="choose_color">Choose color</string>
+    <string name="check">Check</string>
+    <string name="done">DONE</string>
+    <string name="card_members">Card members</string>
 </resources>

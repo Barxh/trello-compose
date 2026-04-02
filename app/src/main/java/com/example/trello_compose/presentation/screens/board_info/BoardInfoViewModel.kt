@@ -61,7 +61,7 @@ class BoardInfoViewModel(
 
             BoardInfoAction.ConfirmBoardDeletionClick -> {
                 viewModelScope.launch {
-                    _state.update { it.copy(isLoading = true) }
+                    _state.update { it.copy(isLoading = true, isConfirmingDeletion = false) }
                     apiRepository.deleteBoard(boardId)
                         .onSuccess {
                             _event.trySend(BoardInfoEvent.NavigateToMainScreen)
