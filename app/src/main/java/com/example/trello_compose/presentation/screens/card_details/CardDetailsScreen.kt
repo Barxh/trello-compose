@@ -70,7 +70,7 @@ import kotlinx.coroutines.flow.Flow
 import java.util.Date
 
 @Composable
-fun CardDetails(
+fun CardDetailsScreen(
     state: CardDetailsState,
     eventFlow: Flow<CardDetailsEvent>,
     onAction: (CardDetailsAction) -> Unit,
@@ -127,7 +127,8 @@ fun CardDetails(
                 onConfirmDatePickClick = { onAction(CardDetailsAction.ConfirmDatePickClick(it))},
                 isConfirmingDeletion = state.isConfirmingDeletion,
                 onConfirmDeleteClick = { onAction(CardDetailsAction.ConfirmDeleteClick)},
-                onDismissDeletionDialog = { onAction(CardDetailsAction.DismissDeletionDialog)}
+                onDismissDeletionDialog = { onAction(CardDetailsAction.DismissDeletionDialog)},
+                onMemberPickClick = { onAction(CardDetailsAction.MemberPickClick(it))}
             )
         }
     }
@@ -163,7 +164,8 @@ fun CardDetailsContent(
     onConfirmDatePickClick: (Long?) -> Unit,
     isConfirmingDeletion: Boolean,
     onConfirmDeleteClick: () -> Unit,
-    onDismissDeletionDialog: () -> Unit
+    onDismissDeletionDialog: () -> Unit,
+    onMemberPickClick: (User) -> Unit
 ) {
     Scaffold(topBar = {
         CardDetailsToolbars(
@@ -228,7 +230,9 @@ fun CardDetailsContent(
                 onDismissMembersDialogClick = onDismissMembersDialogClick,
                 isPhone = isPhone,
                 boardUsers = boardUsers,
-                cardMembers = card.assignedTo
+                cardMembers = card.assignedTo,
+                onMemberPickClick = onMemberPickClick
+
             )
         }
         if (isChoosingDueDate) {
@@ -543,6 +547,7 @@ fun CardDetailsPreview() {
         onConfirmDatePickClick = {},
         isConfirmingDeletion = false,
         onConfirmDeleteClick = {},
-        onDismissDeletionDialog = {}
+        onDismissDeletionDialog = {},
+        onMemberPickClick = {}
     )
 }

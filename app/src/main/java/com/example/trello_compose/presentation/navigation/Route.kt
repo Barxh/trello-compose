@@ -23,5 +23,5 @@ sealed interface Route {
     @Serializable
     data class BoardsMembersScreen(val boardId: String): Route
     @Serializable
-    data class CardScreen(val boardId: String, val cardId: String): Route
+    data class CardDetailsScreen(val boardId: String, val cardId: String): Route
 }

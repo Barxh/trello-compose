@@ -107,4 +107,14 @@ interface TrelloApi {
     @PUT("board/{boardId}/card/reorder")
     suspend fun reorderCards(@Path("boardId") boardId: String, @Body request: Card): Response<Board>
 
+    @GET("card/{id}")
+    suspend fun getCardById(@Path("id") id: String): Response<Card>
+
+    @DELETE("card/{id}")
+    suspend fun deleteCard(@Path("id") id: String): Response<Unit>
+
+    @PUT("board/{boardId}/card")
+    suspend fun updateCard(@Path("boardId") boardId: String, @Body request: Card): Response<Unit>
+
+
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -52,7 +53,6 @@ fun PickLabelDialog(
     ) {
         Column(
             modifier = Modifier
-                .padding(50.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainerLowest),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -63,11 +63,11 @@ fun PickLabelDialog(
                     style = if (isPhone) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge
                 )
                 Spacer(Modifier.height(20.dp))
-                LazyColumn {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(cardColors) { color ->
                         Card(
                             modifier = Modifier
-                                .height(if (isPhone) 48.dp else 60.dp)
+                                .height(if (isPhone) 36.dp else 48.dp)
                                 .fillMaxWidth()
                                 .clickable(
                                     onClick = { onColorClick(color) }
@@ -78,9 +78,10 @@ fun PickLabelDialog(
                             if (color.toHexString() == cardColor) {
                                 Row(
                                     modifier = Modifier
-                                        .fillMaxWidth()
+                                        .fillMaxSize()
                                         .padding(horizontal = 20.dp),
-                                    horizontalArrangement = Arrangement.End
+                                    horizontalArrangement = Arrangement.End,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Check,
@@ -94,7 +95,10 @@ fun PickLabelDialog(
                         }
                     }
                 }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
                     TextButton(
                         onClick = onDismissLabelDialogClick,
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
@@ -118,14 +122,14 @@ fun PickMembersDialog(
     onDismissMembersDialogClick: () -> Unit,
     isPhone: Boolean,
     boardUsers: List<User>,
-    cardMembers: List<User>
+    cardMembers: List<User>,
+    onMemberPickClick: (User) -> Unit
 ) {
     Dialog(
         onDismissRequest = onDismissMembersDialogClick
     ) {
         Column(
             modifier = Modifier
-                .padding(50.dp)
                 .background(MaterialTheme.colorScheme.surfaceContainerLowest),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -139,7 +143,10 @@ fun PickMembersDialog(
                 LazyColumn {
                     items(boardUsers) { boardUser ->
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 5.dp)
+                                .clickable(onClick = { onMemberPickClick(boardUser) }),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {

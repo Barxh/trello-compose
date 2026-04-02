@@ -176,5 +176,20 @@ class TrelloApiRepositoryImpl(
         return safeCall { api.updateBoard(boardId = boardId, name = namePart, description = descriptionPart, image = imagePart, imageURL = imageUrlPart) }
     }
 
+    override suspend fun getCardById(cardId: String): Result<Card, DataError> {
+        return safeCall { api.getCardById(cardId) }
+    }
+
+    override suspend fun deleteCard(cardId: String): Result<Unit, DataError> {
+        return safeCall { api.deleteCard(cardId) }
+    }
+
+    override suspend fun updateCard(
+        boardId: String,
+        card: Card
+    ): Result<Unit, DataError> {
+        return safeCall { api.updateCard(boardId, card) }
+    }
+
 
 }

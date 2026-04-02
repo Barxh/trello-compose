@@ -1,6 +1,7 @@
 package com.example.trello_compose.presentation.screens.card_details
 
 import androidx.compose.ui.graphics.Color
+import com.example.trello_compose.domain.model.User
 
 sealed interface CardDetailsAction {
     data class CardTitleChange(val change: String): CardDetailsAction
@@ -19,4 +20,5 @@ sealed interface CardDetailsAction {
     data class ConfirmDatePickClick(val dateMillis: Long?): CardDetailsAction
     data object ConfirmDeleteClick: CardDetailsAction
     data object DismissDeletionDialog: CardDetailsAction
+    data class MemberPickClick(val member: User): CardDetailsAction
 }

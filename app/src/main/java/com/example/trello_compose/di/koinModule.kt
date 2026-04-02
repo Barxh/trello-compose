@@ -13,6 +13,7 @@ import com.example.trello_compose.presentation.screens.add_board.AddBoardViewMod
 import com.example.trello_compose.presentation.screens.board_details.BoardDetailsViewModel
 import com.example.trello_compose.presentation.screens.board_info.BoardInfoViewModel
 import com.example.trello_compose.presentation.screens.board_members.BoardMembersViewModel
+import com.example.trello_compose.presentation.screens.card_details.CardDetailsViewModel
 import com.example.trello_compose.presentation.screens.login.LoginViewModel
 import com.example.trello_compose.presentation.screens.main.MainScreenViewModel
 import com.example.trello_compose.presentation.screens.my_profile.MyProfileViewModel
@@ -70,6 +71,13 @@ val koinModule = module{
     }
     viewModel { params->
         BoardInfoViewModel(
+            boardId = params.get(),
+            apiRepository = get(),
+        )
+    }
+    viewModel { params->
+        CardDetailsViewModel(
+            cardId = params.get(),
             boardId = params.get(),
             apiRepository = get(),
         )
