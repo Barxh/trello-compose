@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
                 val token = getSharedPreferences(SHARED_PREFERENCES_NAME, MODE_PRIVATE).getString("token", "") ?: ""
                 val startDestination = if(token.isEmpty()) Route.IntroScreen else Route.MainScreen
 
-                    NavGraph(navController, startDestination)
+                NavGraph(navController, startDestination)
 
             }
         }

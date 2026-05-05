@@ -48,6 +48,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
@@ -58,6 +61,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
@@ -86,6 +90,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil3.compose.AsyncImage
 import com.example.trello_compose.R
+import com.example.trello_compose.data.util.Constants.BASE_URL
 import com.example.trello_compose.domain.model.Card
 import com.example.trello_compose.domain.model.Task
 import com.example.trello_compose.presentation.common_components.ConfirmationToolbar
@@ -98,6 +103,7 @@ import com.example.trello_compose.presentation.util.DeviceConfiguration
 import com.example.trello_compose.presentation.util.hexToColorOrNull
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -198,7 +204,7 @@ fun BoardDetailsScreen(
                 reorderCards = { draggedCard, hoveredCard ->
                     onAction(BoardDetailsAction.ReorderCards(draggedCard, hoveredCard))
                 },
-                cardClicked = { onAction(BoardDetailsAction.CardClicked(it))},
+                cardClicked = { onAction(BoardDetailsAction.CardClicked(it)) },
             )
         }
     }
@@ -871,9 +877,18 @@ fun TaskItem(
                                 registerCard(card, cardCenter, itemSize)
 
                             }
-                            .combinedClickable(onLongClick = {
-                                onCardLongClicked(itemStartInRoot, card, itemSize ?: IntSize.Zero)
-                            }, interactionSource = null, onClick = { cardClicked(card.id) }, indication = null)
+                            .combinedClickable(
+                                onLongClick = {
+                                    onCardLongClicked(
+                                        itemStartInRoot,
+                                        card,
+                                        itemSize ?: IntSize.Zero
+                                    )
+                                },
+                                interactionSource = null,
+                                onClick = { cardClicked(card.id) },
+                                indication = null
+                            )
                             .alpha(alpha = if (draggedCardIndex == index) 0f else 1f)
                             .graphicsLayer {
                                 if (offsetForItem != 0f) {
@@ -1000,7 +1015,7 @@ fun CardItem(
             Row(Modifier.fillMaxWidth(), Arrangement.End) {
                 card.assignedTo.take(5).forEach { user ->
                     AsyncImage(
-                        model = user.image,
+                        model = if (user.image.isNotBlank()) BASE_URL + user.image else user.image,
                         contentDescription = stringResource(R.string.user_image),
                         modifier = Modifier
                             .padding(horizontal = 3.dp)
@@ -1043,5 +1058,27 @@ fun CardItem(
 @AllDevicePreviews
 @Composable
 fun BoardsDetailsScreenPreview() {
+    val snackBarHostState = remember {
+        SnackbarHostState()
+    }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        scope.launch {
+            snackBarHostState.showSnackbar(
+                "Card can't be deleted!",
+                duration = SnackbarDuration.Indefinite
+            )
+        }
+    }
+    Scaffold(
+        snackbarHost =
+            {
+                SnackbarHost(snackBarHostState)
+            }) {
+        Column(modifier = Modifier.fillMaxSize()) {
+
+        }
+    }
+
 
 }

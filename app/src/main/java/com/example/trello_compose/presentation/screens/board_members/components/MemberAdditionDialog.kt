@@ -37,7 +37,7 @@ fun MemberAdditionDialog(
     onAddButtonClick: (String) -> Unit
 ) {
     var email by remember {
-        mutableStateOf("")
+        mutableStateOf("dragan@gmail.com")
     }
     Dialog(
         onDismissRequest = {

@@ -56,6 +56,7 @@ import com.example.trello_compose.presentation.screens.main.components.MainScree
 import com.example.trello_compose.presentation.util.AllDevicePreviews
 import com.example.trello_compose.presentation.util.DeviceConfiguration
 import com.example.trello_compose.domain.model.Board
+import com.example.trello_compose.presentation.screens.intro.IntroScreen
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
@@ -395,15 +396,6 @@ fun MainScreenContent(
 @AllDevicePreviews
 @Composable
 fun MainScreenPreview() {
-    MainScreen(
-        MainScreenState(),
-        onAction = {},
-        event = emptyFlow(),
-        navigateToMyProfileScreen = {},
-        navigateToBoardDetailsScreen = {},
-        navigateToAddBoardScreen = {},
-        navigateToLoginScreen = {},
-        navigateToIntroScreen = {}
-    )
+    IntroScreen({}) { }
 }
 

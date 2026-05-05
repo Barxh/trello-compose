@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quizapp.domain.util.onFailure
 import com.example.quizapp.domain.util.onSuccess
-import com.example.trello_compose.data.repository.TrelloApiRepositoryImpl
+import com.example.trello_compose.domain.repository.TrelloApiRepository
 import com.example.trello_compose.presentation.util.getErrorMessage
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class AddBoardViewModel(
-    private val apiRepository: TrelloApiRepositoryImpl
+    private val apiRepository: TrelloApiRepository
 ) : ViewModel() {
 
     private var _state = MutableStateFlow(AddBoardState())
@@ -33,7 +33,6 @@ class AddBoardViewModel(
                 val name = _state.value.name
                 val description = _state.value.description
                 val image = _state.value.image
-
                 viewModelScope.launch{
                     apiRepository.addBoard(name, description, image).onSuccess {
                         with(_event){

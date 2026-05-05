@@ -46,11 +46,7 @@ val koinModule = module{
             .addConverterFactory(GsonConverterFactory.create())
             .build().create(TrelloApi::class.java)
     }
-
-
     singleOf(::TrelloApiRepositoryImpl).bind<TrelloApiRepository>()
-
-
 
     viewModelOf(::LoginViewModel)
     viewModelOf(::RegisterViewModel)
